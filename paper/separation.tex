@@ -1,0 +1,2956 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage{enumitem,booktabs,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\setlength{\emergencystretch}{3em}
+\setlist{topsep=4pt,itemsep=2pt}
+\setcounter{tocdepth}{2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Two-term separation for multizeta values and Carlitz polylogarithms}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Li}{\operatorname{Li}_A}
+\newcommand{\F}{\mathbb F}\newcommand{\Z}{\zeta_A}\newcommand{\zetaA}{\zeta_A}
+\newcommand{\wt}{\operatorname{wt}}\newcommand{\val}{v_\infty}\newcommand{\vinfty}{v_\infty}
+\newcommand{\lc}{\operatorname{lc}}\newcommand{\lb}{\operatorname{lb}}
+\newcommand{\ini}{\operatorname{in}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ov}{\overline}\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\s}{s_p}\newcommand{\pop}{\operatorname{pop}}
+\hypersetup{pdftitle={Two-term separation for multizeta values and Carlitz polylogarithms}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}\LARGE\bfseries Two-term separation for Thakur multizeta values\\[2pt]
+and Carlitz multiple polylogarithms\end{center}
+\begin{abstract}
+In each of two families, Thakur multizeta values and strict Carlitz
+multiple polylogarithms at $(1,\ldots,1)$, values with distinct
+indices are linearly independent over the constant field. One coaction argument reduces both statements to
+Eulerian tails. The two evaluations agree term by term on every
+Eulerian polylogarithmic tail, so the same finite cutoffs suffice for
+both proofs.
+\end{abstract}
+
+\section{Two-term separation}\label{ch:global}
+Fix $q=p^f$, $e=q-1$, $A=\F_q[\theta]$, $K=\F_q(\theta)$, and
+$v_\infty(\theta)=-1$. Put $y_n=\theta^{q^n}$,
+$\ell_n=\prod_{j=1}^n(\theta-y_j)$, and
+$D_n=\deg_\theta\ell_n=q(q^n-1)/e$. For an index
+$I=(s_1,\ldots,s_r)$ of positive integers and a fixed choice
+$\chi\in\{\Z,\Li\}$, write
+\[
+ F_N^\chi(I)=\sum_{N>n_1>\cdots>n_r\ge0}\prod_{i=1}^r S_{n_i}^\chi(s_i),
+       \qquad \chi(I)=\lim_{N\to\infty}F_N^\chi(I).
+\]
+Here $S_n^{\Z}(s)=\sum_{\deg f=n,\, f\ {\rm monic}}f^{-s}$
+and $S_n^{\Li}(s)=\ell_n^{-s}$.
+The empty index has value one. Write $\wt I=\sum_i s_i$.
+The value $\Li(I)$ is evaluated at $(1,\ldots,1)$ with strict degree
+inequalities \cite[\S5.1]{Chang}. Unadorned $S_n,F_N,P_s,G_I,\nu_n$
+refer to the Thakur evaluation.
+
+\begin{theorem}[Two-term separation]\label{global:separation}
+For either fixed choice of $\chi$, all nonempty indices $S,T$, and
+$\lambda\in\F_q^\times$,
+\[
+       \chi(S)=\lambda\chi(T)
+       \quad\Longleftrightarrow\quad S=T\ \text{and}\ \lambda=1.
+\]
+\end{theorem}
+Thakur posed distinctness for the multizeta values \cite[\S6.3]{ThSurvey}.
+When the index is fixed and the evaluation varies, Proposition~\ref{joint:overlap} characterizes equality. The constant-field relation space for polylogarithms is described in
+\cite[Theorem~1.8]{HHL}.
+
+\begin{proof}
+The values are nonzero and graded by weight (Section~\ref{sec:algebra}).
+If distinct equal-weight words were proportional, write them at their
+first unequal entries as $(U,a,E)$ and $(U,b,F)$ with $a<b$.
+Only the first word has a cut of left weight $\wt U+a$. In the
+coaction \eqref{joint:cut} this gives
+$\chi(U,a)\otimes\overline{\chi(E)}=0$. Thus $E$ is nonempty and has
+zero class. Theorems~\ref{binary:visibility} and~\ref{vis:larger} for
+$\Z$, or Proposition~\ref{li:visibility} for $\Li$, make $E$ Eulerian.
+Its suffixes are Eulerian. Lemma~\ref{cut:prefix} gives the same for
+the proper suffixes on the other side and makes the residual difference
+coinvariant.
+
+If $F$ is empty, the longer residual has positive staircase valuation,
+and its prefix letters occur in strictly higher degrees. This excludes
+proportionality. For nonempty tails the required comparisons, all with
+the original prefix $U$, are as follows.
+\[
+\begin{array}{ll}
+\Li,\ \text{all }q & \text{Proposition~\ref{li:comparison}}\\
+\Z,\ \text{two doubles} & \text{Theorem~\ref{main-th:two}}\\
+\Z,\ \text{equal depths }\ge3 & \text{Theorem~\ref{prefix-extension-thm:prefix}}\\
+\Z,\ \text{unequal depths} & \text{Theorem~\ref{unequal-prefix-th:main} ($q=2$) or
+ \ref{nov23-unequal-fields:th} ($q>2$).}
+\end{array}
+\]
+Each excludes distinct heads. When $S=T$, nonvanishing gives $\lambda=1$.
+\end{proof}
+
+\section{Finite degree sums and coaction criteria}\label{ch:foundations}
+\subsection{Valuations and coinvariants}\label{sec:algebra}
+Put $x=\theta^{-1}$. The valuation $\nu_n^\chi(s)=v_\infty S_n^\chi(s)$
+strictly increases with $n$: for $\Z$ this is
+\cite[proof of Theorem~4, p.~542]{T09}, and for $\Li$ it equals
+$D_n s$. The unique least-valuation chain of a word of depth $r$ is
+$(r-1,\ldots,0)$, called its staircase. Thus its cutoff for every
+$N\ge r$ and its value have the same finite valuation. In either
+family a singleton has valuation zero and higher depths have positive
+valuation. Chang's grading separates distinct weights
+\cite[Theorems~2.2.1 and~5.4.3]{Chang}. A proportionality scalar
+belongs to $\F_p^\times$, since coefficientwise Frobenius fixing $x$
+preserves both degree factors.
+
+In the common graded $K$-algebra $Z$ of the values put $z=\Z(e)$
+and $\bar Z=Z/(z)$. Tsui's formula for Mishiba's coaction, applied
+with $R=K$, is
+\begin{equation}\label{joint:cut}
+ \Delta\chi(I)=\sum_{I=UV}\chi(U)\otimes\overline{\chi(V)}
+          \quad\text{in } Z\otimes_K\bar Z .
+\end{equation}
+Reduction in the first factor gives the coproduct on $\bar Z$
+\cite[Theorem~1.3.4]{Mishiba} \cite[Theorems~4.2 and~4.4]{Tsui}.
+The coinvariants ($\Delta b=b\otimes1$) are $K[z]$. Indeed, apply the
+counit to the first factor after reduction: any positive-weight
+coinvariant has $\bar b=0$. Write $b=zb'$ and cancel $z\otimes1$,
+which acts injectively since $Z\subset K_\infty=\F_q((x))$.
+Induction on weight proves the assertion.
+An indexed value is called Eulerian if it lies in
+$K\widetilde\pi^{\wt I}$ for a Carlitz period $\widetilde\pi$.
+By $v_\infty(\widetilde\pi)=-q/e$ this requires $e\mid\wt I$.
+Euler--Carlitz gives $K\widetilde\pi^{me}=Kz^m=K\Z(me)$
+\cite[(1.0.1)]{CPY}. Thus Eulerianity is equivalent to coinvariance.
+In \eqref{joint:cut} every proper left weight selects a single cut
+with nonzero left factor. An Eulerian word therefore has zero classes
+for all its nonempty suffixes. Applying the formula to each such
+suffix makes it coinvariant as well.
+
+\begin{lemma}[Cuts at a common prefix]\label{cut:prefix}
+Suppose $\chi(U,I)=\lambda\chi(U,J)$, with $\lambda\in\F_q^\times$.
+If every proper nonempty suffix of $I$ is Eulerian, the same holds
+for $J$. For every terminal segment $V$ of $U$, including the empty
+segment, $\delta_V=\chi(V,I)-\lambda\chi(V,J)$ is coinvariant.
+\end{lemma}
+\begin{proof}
+At each cut strictly inside $J$ the matching cut on the other side,
+if present, has an Eulerian right factor. Comparing that left weight
+in the coaction shows that every proper nonempty suffix of $J$ has
+zero class, since its left factor is nonzero. In the coaction of
+each such suffix every term except the final cut therefore vanishes.
+It is coinvariant and hence Eulerian.
+
+The cut immediately before $V$ gives $\overline{\delta_V}=0$;
+for $V=U$ this follows from the assumed equality itself. In
+$\Delta\delta_V$ the cuts inside $I,J$ vanish as above. All other
+nonfinal cuts have a right factor $\overline{\delta_{V'}}$ for a
+terminal segment $V'$ of $V$, so only $\delta_V\otimes1$ remains.
+\end{proof}
+
+\begin{lemma}[Propagation of a finite discrepancy]\label{base:prefix}
+Let $D_n=F_n^\chi(I)-\lambda F_n^\psi(J)$ vanish for $n<b$ and have
+a fixed finite valuation $k$ for all $n\ge b$. Then
+$\chi(U,I)-\lambda\psi(U,J)\ne0$ for every prefix $U$ whose letters
+have identical degree factors in the two evaluations.
+\end{lemma}
+\begin{proof}
+The limit has valuation $k$ by convergence. Prepending one letter $a$
+replaces $D_n$ by $\sum_{j<n}S_j^\chi(a)D_j$. This is zero through
+$n=b$; thereafter its unique least-valuation summand is at $j=b$.
+Induct on the prefix length.
+\end{proof}
+
+\subsection{Interpolation and the summation kernel}\label{sec:lifting}
+
+Put $y_n=\theta^{q^n}$, $\ell_0=1$ and
+$\ell_n=\prod_{j=1}^n(\theta-\theta^{q^j})$. Write $F_n(u)=\sum_{j<n}S_j(u)$.
+All polynomial degrees below are in $y$ unless indicated otherwise.
+Set $\deg 0=-\infty$. We use Carlitz's subspace polynomials
+\cite{Ca35}; for interpolation of the degree power sums see
+\cite[\S\S3.6--3.7]{AT90}.
+
+\begin{lemma}\label{lift:interpolation}
+For $u\ge1$ there is a polynomial $P_u\in K[y]$ with
+\[
+ P_u(y_n)=\ell_n^uS_n(u),\qquad P_u(\theta)=1,\qquad
+ \deg P_u\le q(u-1)/e.
+\]
+For the Gauss degree in $\theta$ (the maximum over the coefficients of
+$X$) one has $\deg_\theta P_u(\theta^qX)\le e(u-1)$.
+If $e\mid u$, there are polynomials $G_u,H_u\in K[y]$ satisfying
+\[
+ G_u(y_n)=\ell_n^uF_n(u),\qquad
+ H_u(y_n)=\ell_n^uF_{n+1}(u),\qquad H_u=G_u+P_u .
+\]
+Both have degree $qu/e$, $(\theta-y)^{u+1}\mid G_u$, and $H_u(\theta)=1$.
+\end{lemma}
+
+\begin{proof}
+Write $[i]=\theta^{q^i}-\theta$ and
+$d_i=\prod_{j=0}^{i-1}(\theta^{q^i}-\theta^{q^j})$, with $d_0=1$.
+The $\F_q$-linear polynomials
+\[
+ C_n(z)=\sum_{i=0}^n\frac{z^{q^i}}{d_i\ell_{n-i}^{q^i}}
+\]
+vanish on the polynomials of degree $<n$ and take the value one on
+the monics of degree $n$. To verify this directly, coefficient
+comparison using $d_i=[i]d_{i-1}^q$ and
+$\ell_n=-[n]\ell_{n-1}$ gives
+\[
+ C_0(z)=z,\qquad [n+1]C_{n+1}(z)=C_n(z)^q-C_n(z),\qquad
+ C_n(\theta z)=\theta^{q^n}C_n(z)+C_{n-1}(z)\quad(n\ge1).
+\]
+The first recurrence gives $C_n(1)=0$ for $n>0$. The second, by
+induction on $j$, gives $C_n(\theta^j)=0$ for $0\le j<n$ and
+$C_n(\theta^n)=1$. Linearity and degree $q^n$ now identify
+all roots of both $C_n$ and $C_n-1$.
+
+Set $g_0=1$ and define the formal series in $z$
+\[
+ g_i(y)=\frac{\prod_{j=1}^i(\theta^{q^i}-y^{q^j})}{d_i},
+ \qquad E_y(z)=\sum_{i\ge0}g_i(y)z^{q^i}.
+\]
+One has $E_{y_n}(z)=C_n(\ell_n z)$: for $i\le n$ cancel
+$\ell_n^{q^i}/\ell_{n-i}^{q^i}$, and for $i>n$ the numerator
+factor at $j=i-n$ is zero. The derivative in $z$ is one.
+The logarithmic derivative of $E_{y_n}-1$, expanded at the origin,
+therefore gives
+\[
+ P_u(y)=[z^{u-1}]\frac{1}{1-E_y(z)},\qquad
+ P_u(y_n)=\sum_{\deg f=n,\ f\ {\rm monic}}(f/\ell_n)^{-u}.
+\]
+For $E_{y_n}$ the roots are $f/\ell_n$ with $\deg f<n$, including
+zero. The coefficient of $z^u$ in $z/E_{y_n}(z)$ is minus the sum of
+$(f/\ell_n)^{-u}$ over the nonzero roots. If $e\mid u$, summation
+over the scalar multiples of a monic contributes $e=-1$ in $\F_q$.
+This proves the interpolation formula for $G_u=[z^u]z/E_y(z)$.
+The formulas at $y=\theta$ follow on putting $n=0$.
+
+Now $\deg g_i=q(q^i-1)/e$. The monomials in $P_u$ involve
+$\sum_i m_iq^i=u-1$, whence its degree bound. At $y=\theta^qX$,
+all numerator factors for $j<i$ have $\theta$-degree $q^i$
+and the last has degree $q^{i+1}$. Thus
+$\deg_\theta g_i(\theta^qX)=eq^i$ for $i\ge1$ and $g_0=1$.
+The same monomial constraint gives the Gauss bound.
+Every monomial contributing to $G_u$ has
+$\sum_{i\ge1}m_i(q^i-1)=u$, so $\deg G_u\le qu/e$.
+Since $(\theta-y)^{q^i}\mid g_i$ for $i\ge1$, these monomials
+are divisible by $(\theta-y)^{u+\sum m_i}$.
+For each $n\ge1$, $v_\infty F_n(u)=0$, since its degree-zero term is one
+and all terms of positive degree have positive valuation. Consequently
+$\deg_\theta G_u(y_n)=u(q^{n+1}-q)/e$.
+For a fixed nonzero polynomial in $K[y]$ this degree is
+$q^n\deg_y G_u+O(1)$ as $n\to\infty$, proving $\deg G_u=qu/e$.
+As $\deg P_u<qu/e$, the inclusive polynomial has the same degree.
+\end{proof}
+
+
+\subsubsection*{The summation kernel}
+For $w\ge1$ write
+\[
+ \mathcal D_w g=g(y^q)-(\theta-y)^w g(y),\qquad
+ \mathcal S_w(F)=\sum_{n\ge0}\ell_n^{-w}F(y_n).
+\]
+Here substitution in $y$ fixes coefficients in $K$. The sum converges
+for $\deg F<qw/e$, since its $n$th term has valuation at least
+$(qw/e-\deg F)q^n+O(1)$.
+
+\begin{lemma}\label{lift:kernel}
+If $F\in K[y]$ has degree $<qw/e$, then $\mathcal S_w(F)=0$ if and
+only if $F=\mathcal D_wg$ for a polynomial $g$ of degree $<w/e$.
+This polynomial is unique.
+\end{lemma}
+\begin{proof}
+For $N\ge1$, direct cancellation gives
+\[
+ \sum_{n=0}^{N-1}\ell_n^{-w}(\mathcal D_wg)(y_n)
+       =\ell_{N-1}^{-w}g(y_N).
+\]
+The right side tends to zero when $\deg g<w/e$. Conversely, for each
+degree $b$ with $w\le b<qw/e$, the polynomial
+$\mathcal D_w(y^{b-w})$ has degree $b$ and nonzero leading coefficient,
+because $q(b-w)<b$. Successive subtraction gives a remainder $R$
+of degree $<w$ with the same sum. Suppose $R\ne0$ and put $b=\deg R$.
+Clear the fixed denominators of its coefficients with $B\in A\setminus\{0\}$.
+The first $N$ terms have sum with denominator dividing $B\ell_{N-1}^w$,
+so a nonzero such sum has valuation at most $wq^N/e+O(1)$.
+The omitted tail has valuation at least $(qw/e-b)q^N+O(1)$.
+Since $b<w$, the latter bound exceeds the former for all large $N$.
+A zero total would force all sufficiently late partial sums to vanish.
+Consecutive differences then give $R(y_N)=0$ at infinitely many
+distinct nodes, a contradiction. Finally $\mathcal D_wg=0$ forces
+$g(y_1)=0$ on evaluating at $y_0=\theta$ and then $g(y_n)=0$ for
+every $n\ge1$. Thus $\mathcal D_w$ is injective on $K[y]$.
+\end{proof}
+
+\begin{lemma}\label{lift:gauge}
+Let $\deg F<qw/e$. If $\mathcal S_w(F)=0$, or if $e\mid w$ and
+$\mathcal S_w(F)\in K\Z(w)$, then $F=\mathcal D_wg$ with
+$\deg g\le w/e$. In particular this holds if $\mathcal S_w(F)$
+is a homogeneous coinvariant of weight $w$ in the graded MZV algebra.
+When $e\nmid w$ such a coinvariant is zero and $\deg g<w/e$.
+\end{lemma}
+\begin{proof}
+For $e\mid w$, the strict and inclusive singleton interpolators in
+Lemma~\ref{lift:interpolation} give
+$\mathcal D_w(G_w/(\theta-y)^w)=P_w$ by subtracting their values at
+the nodes $y_n$. The quotient $G_w/(\theta-y)^w$ has degree $w/e$, and $\mathcal S_w(P_w)=\Z(w)$.
+Subtract a multiple and apply Lemma~\ref{lift:kernel}. The
+coinvariant assertion follows from $K[z]$.
+\end{proof}
+
+Write $P_a^{\Z}=P_a$ and $P_a^{\Li}=1$, so
+$S_n^\chi(a)=\ell_n^{-a}P_a^\chi(y_n)$.
+\begin{lemma}[Strict cutoffs of an Eulerian index]\label{short:strict}
+If $I=(a,E)$ is Eulerian for $\chi$ and has weight $w$, then
+\[
+ F_n^\chi(I)=\ell_n^{-w}G_I^\chi(y_n),\qquad
+ G_I^\chi=(\theta-y)^wg_I,\qquad \mathcal D_wg_I=P_a^\chi G_E^\chi,
+ \qquad G_\varnothing^\chi=1 .
+\]
+We have $\deg_y g_I=w/e$ and the top coefficient has $\theta$-degree
+$-qw/e-v_\infty\chi(I)$.
+\end{lemma}
+\begin{proof}
+Induct on depth using suffix inheritance. The cutoff increment has
+forcing $P_a^\chi G_E^\chi$ of degree $<qw/e$ and coinvariant sum.
+Lemma~\ref{lift:gauge} and telescoping yield the formulas.
+For $n\ge1$ the cutoff is $\ell_{n-1}^{-w}g_I(y_n)$. Its valuation
+stabilizes at $v_\infty\chi(I)$, and
+$\deg_\theta\ell_{n-1}=(q^n-q)/e$. Comparing the coefficient of
+$q^n$ and the constant term gives the two degree statements.
+\end{proof}
+
+\subsection{Finite cutoffs of canonical tails}\label{sec:canonical-polynomials}
+
+We derive the finite product needed below directly from the strict degree
+recursion. Let $B,g$ be powers of the characteristic with $B/g=q^k$,
+$k\ge1$. For $r\ge1$ put
+\[
+ E_r(B,g)=(B-g,eB,eqB,\ldots,eq^{r-2}B),\qquad
+ v=Bq^{r-1},\quad T=\theta^v,\quad z_g=\theta^g.
+\]
+The word $E_1(B,g)$ consists of the single entry $B-g$.
+The weight of $E_r(B,g)$ is $v-g$. We use
+$y_n=\theta^{q^n}$ and $\ell_n=\prod_{i=1}^n(\theta-y_i)$.
+
+\begin{lemma}\label{can:interp}
+For $n\ge0$ the polynomial
+\[
+ P_{B-g}(y)=\prod_{i=1}^{k-1}
+ \frac{z_g-y^{gq^i}}{z_g-\theta^{gq^i}}
+\]
+satisfies $P_{B-g}(y_n)=\ell_n^{B-g}S_n(B-g)$.
+Its value at $\theta$ is $1$. Its degree in $y$ is $(B-qg)/e$,
+and $\deg_\theta P_{B-g}(\theta^q X)=B-qg$, with degrees of
+polynomials in $X$ taken coefficientwise. For $n\ge1$,
+\[
+ \frac{S_n(B-g)}{S_{n-1}(B-g)}
+ =\frac{z_g-y_{n-1}^{B}}{(\theta-y_n)^B},\qquad
+ v_\infty S_n(B-g)=B(q^n-1).
+\]
+\end{lemma}
+\begin{proof}
+Carlitz's degree-sum formula gives
+$S_n(q^k-1)=\ell_{n+k-1}/(\ell_{k-1}\ell_n^{q^k})$
+\cite[\S5, (10)]{LRT}. Raising to the $g$th power commutes with
+the sum over monics. Cancelling $\ell_n$ and evaluating the $k-1$
+remaining factors gives the displayed $P_{B-g}$, also for $k=1$
+when the product is empty. Its degree is $\sum_{i=1}^{k-1}gq^i$.
+At $y=\theta^qX$, the $i$th factor has degree
+$g(q^{i+1}-q^i)$ in $\theta$. The ratio of the Carlitz evaluations
+at $n$ and $n-1$ gives the asserted ratio. Its valuation is
+$B(q^n-q^{n-1})$, since $Bq^{n-1}>g$. Now use $S_0(B-g)=1$.
+\end{proof}
+
+\begin{proposition}\label{can:cutoffs}
+Define
+\[
+ D_r(y)=\prod_{j=0}^{r-1}(T-y^{Bq^j}),\qquad
+ c_r=\prod_{j=0}^{r-2}(\theta^{Bq^j}-T)^{-1}.
+\]
+Then the strict normalized cutoff is the polynomial
+\[
+ G_{E_r(B,g)}(y)=c_r\,D_r(y)\frac{P_{B-g}(y)}{z_g-T},
+ \qquad G_{E_r(B,g)}(y_n)=\ell_n^{v-g}F_n(E_r(B,g)).
+ \tag{\ref{can:cutoffs}a}
+\]
+It has degree $q(v-g)/e$. For the common suffix
+$J=(eB,eqB,\ldots,eq^{r-2}B)$,
+\[
+ G_J(y)=c_r\prod_{j=1}^{r-1}(T-y^{Bq^j}).
+ \tag{\ref{can:cutoffs}b}
+\]
+Here $G_\emptyset=1$. For $n\ge r$ and $X_n=y_{n-1}^B$,
+\[
+ \frac{F_n(E_r(B,g))}{S_{n-1}(B-g)}
+ = C_n\,\frac{z_g-X_n}{z_g-T},\qquad
+ C_n=\frac{c_rD_r(y_n)}{\ell_n^{v-B}(\theta-y_n)^B}\ne0 .
+ \tag{\ref{can:cutoffs}c}
+\]
+In particular $C_n$ is independent of $g$.
+\end{proposition}
+\begin{proof}
+All denominators are nonzero because $g<B\le v$ and
+$Bq^j<v$ for $0\le j<r-1$. For a word $(u,J)$ of weight $w$,
+the strict cutoff recursion is $F_{n+1}(u,J)=F_n(u,J)+S_n(u)F_n(J)$.
+Thus a candidate $G$ for its normalized cutoff suffices if
+$G(\theta)=0$ and
+\[
+ \frac{G(y^q)}{(\theta-y^q)^w}-G(y)=P_u(y)G_J(y).
+\]
+Indeed, at $y=y_n$ division by $\ell_n^w$ gives exactly the
+recursion because $\ell_{n+1}=(\theta-y_{n+1})\ell_n$.
+
+We induct on $r$. For $r=1$ the claimed $G_J=1$ holds by definition.
+For $r>1$, apply the induction hypothesis to $J=E_{r-1}(qB,B)$.
+Its terminal parameter is again $T$, its singleton power-sum polynomial
+is $P_{qB-B}=1$, and the denominator $\theta^B-T$ supplies the first
+factor of $c_r$. This proves (\ref{can:cutoffs}b).
+For the proposed $G$ in (\ref{can:cutoffs}a), $G(\theta)=0$
+because the factor at $j=r-1$ vanishes. The product definitions give
+\[
+ \frac{D_r(y^q)}{D_r(y)}=\frac{(\theta-y^q)^v}{T-y^B},
+ \qquad
+ \frac{P_{B-g}(y^q)}{P_{B-g}(y)}
+ =\frac{z_g-y^B}{(\theta-y^q)^g}.
+\]
+The second identity includes $k=1$, when both sides equal $1$.
+For $w=v-g$, substitution shows that
+$G(y^q)/(\theta-y^q)^w-G(y)=
+c_rD_r(y)P_{B-g}(y)/(T-y^B)$, as required.
+The degree follows by adding $(qv-B)/e$ and $(B-qg)/e$.
+This proof uses the same signs in odd and even characteristic.
+
+Substitute $y=y_n$ in (\ref{can:cutoffs}a), divide by $\ell_n^{v-g}$,
+and use Lemma~\ref{can:interp} to replace $S_n(B-g)/S_{n-1}(B-g)$.
+This gives (\ref{can:cutoffs}c). For $n\ge r$, each exponent
+$Bq^{n+j}$ in $D_r(y_n)$ exceeds $v$, proving nonvanishing.
+For $0\le n<r$ the factor at $j=r-1-n$ instead gives zero, as
+required by strictness. At $n=r$ one has $X_n=T$, so the last fraction
+in (\ref{can:cutoffs}c) equals $1$. In particular $F_0(E_1)=0$ and
+$F_1(E_1)=S_0(B-g)=1$, while $F_1(E_r)=0$ for $r>1$.
+\end{proof}
+
+For later division, put
+$M(y)=\prod_{i=1}^{r}(y-\theta^{q^i})^{v/q^i}$ and
+$M_0(y)=\prod_{i=1}^{r-1}(y-\theta^{q^i})^{v/q^i}$.
+The exponents are integers since $q\mid B$.
+For each $0\le j<r$, the corresponding factor of $D_r$ is
+$T-y^{Bq^j}=-(y-\theta^{q^{r-1-j}})^{Bq^j}$.
+Consequently $D_r(y)=(-1)^rM(y^q)$ and
+$D_r(y)/(T-y^B)=(-1)^{r-1}M_0(y^q)$.
+
+
+\begin{lemma}[Dividing out Frobenius roots]\label{short:divide}
+Let $v$ be a $p$-power, $T=\theta^v$, $t>0$, and $q^j\mid v$.
+Put $k=v/q^j$ and $M_j(y)=\prod_{i=1}^{j}(y-y_i)^{v/q^i}$.
+If $\mathcal D_{v+t}g=M_j(y^q)F(y)$ and
+$\deg g\le(v+t)/e$, then $g=M_j b$ and
+\[
+ b(y^q)-(\theta-y)^t(T-y^k)b(y)=F(y),\qquad
+ \deg b\le(t+k)/e .
+\]
+\end{lemma}
+\begin{proof}
+For $j=0$ the assertion is the given equation. Assume $j\ge1$. At $y_0=\theta$ both the forcing and $(\theta-y)^{v+t}g$ vanish
+to order at least $v$. Thus $g$ vanishes at $y_1$ to order at least
+$v/q$. At each subsequent $y_i$, $i<j$, the right side and the
+multiplier term again vanish to order at least $v/q^i$. Induction
+gives the claimed divisor. Now use
+$M_j(y^q)/M_j(y)=(\theta-y)^v/(T-y^k)$ and
+$\deg M_j=(v-k)/e$.
+\end{proof}
+
+\begin{lemma}[Changing a head below a power of $p$]\label{round:head}
+For $p$-powers $h<H$, $0\le k<h$ and $j\ge1$,
+$\nu_j(H-k)\ge\nu_j(h-k)+j(H-h)$.
+\end{lemma}
+\begin{proof}
+The digits available to a carry-free packet assignment for $H-k$ are
+those of $k-H$ in $\mathbb Z_p$. They agree with those of $k-h$ below
+$h$ and from $H$ onward, and they are zero between $h$ and $H$.
+Thus every admissible assignment for the larger head is admissible for
+the smaller one. The base cost in the degree-$j$ valuation increases
+by $j(H-h)$ and the minimum packet cost cannot decrease
+\cite[Theorem~13(ii)]{Survey}.
+\end{proof}
+
+\begin{lemma}[Reversal at infinity]\label{short:reverse}
+If $P(0)=1$ and $P(z^q)\equiv(1-\theta z)^uP(z)\pmod{z^N}$,
+then
+\[
+ P(z)\equiv\prod_{i\ge0}(1-\theta z^{q^i})^{-u}\pmod{z^N}.
+\]
+In particular $\deg_\theta[z^j]P\le j$ for $0\le j<N$.
+\end{lemma}
+\begin{proof}
+Iterate the congruence until $q^i\ge N$, when $P(z^{q^i})\equiv1$.
+Each power of $\theta$ contributed by the product uses at least the
+same power of $z$.
+\end{proof}
+
+\subsection{A shortest vanishing extension}\label{ch:odd-terminal}
+Call a word invisible for $\chi$ if $\overline{\chi(W)}=0$.
+\begin{lemma}\label{vis:local}
+In an invisible non-Eulerian word, let $T=(a,E)$ be its shortest
+non-Eulerian suffix, and $P$ the shortest preceding segment for
+which $(P,T)$ is invisible. Then $P$ is nonempty and all entries of
+$P,T$ are divisible by $e$. For $\chi=\Z$, $T$ has depth at least two.
+Put $v=\wt P$, $w=v+\wt T$. There is a weak cutoff numerator $H$
+with $H(\theta)=1$, $\deg H\le qv/e$, such that
+\[
+   \mathcal D_wg=HP_a^\chi G_E^\chi,\qquad
+   \deg g\le w/e,\qquad v_\infty\mathcal S_w(HP_a^\chi G_E^\chi)
+                 =v_\infty\chi(T).
+\]
+The same assertions hold for Eulerian $T$ with $P$ empty and $H=1$.
+\end{lemma}
+\begin{proof}
+For Eulerian $T$ use Lemma~\ref{short:strict}. Otherwise all proper
+suffixes of $T$ are Eulerian. If $T$ were invisible,
+\eqref{joint:cut} would make it coinvariant, so $P$ is nonempty.
+Let $P_i$ be its first $i$ letters, $P_{>i}$ the rest, $k$ its
+length, and $\alpha$ the inverse of $\chi$ for convolution over word
+cuts. At the cut after $P_i$, minimality gives
+$\overline{\chi(P_i)}=0$ for $i>0$, since the other factor
+$\overline{\chi(P_{>i},T)}$ is nonzero. Apply the antipode in
+$\bar Z$ to get $\bar\alpha(P_i)=0$. Inverting \eqref{joint:cut}
+reverses its convolution factors, so $\alpha(P_i)$ is coinvariant.
+It equals $(-1)^i$ times the weak sum over increasing degrees:
+the strict word function factors in decreasing degree order as
+$\prod_n^*(1+L_n)$, where $L_n$ is supported on letters with
+$L_n(s)=S_n^\chi(s)$. Invert the finite products and pass to the
+limit. The all-zero chain gives each weak sum valuation zero.
+Thus $e\mid\wt P_i$ for all $i$.
+
+The element $J=\sum_{i=0}^k\alpha(P_i)\chi(P_{>i},T)$ is
+coinvariant. Cuts after $P_j$ with $j>0$ cancel by
+$(\alpha*\chi)(P_j)=0$; the initial cut and those inside $T$ have
+zero right class. Fixing the top degree $n$ of $T$ gives prefix factor
+$(\alpha*\chi_{>n})(P)=\chi_{\le n}^{*-1}(P)$. Thus $(-1)^kJ$ is
+the strict sum for $T$ weighted by the inclusive weak cutoff of $P$
+through $n$. The unique minimizing chain has zero weak degrees and
+the staircase of $T$. Its nonzero value forces $e\mid w$.
+Differences of the prefix and Eulerian suffix weights now give
+$e$-divisibility of every letter. For $\Z$, such a singleton is Eulerian.
+
+For $v_i=\wt P_i$, $p_i$ its last letter, and $H_0=1$, the weak
+prefix increments have forcing $P_{p_i}^\chi H_{i-1}$ and coinvariant
+sum $(-1)^i\alpha(P_i)$. Lemma~\ref{lift:gauge} gives
+$\mathcal D_{v_i}f_i=P_{p_i}^\chi H_{i-1}$.
+Telescoping yields $H_i(y)=f_i(y^q)$, the inclusive numerator,
+with $H_i(\theta)=1$ and $\deg H_i\le qv_i/e$.
+Taking $H=H_k$ and applying the same lemma to $(-1)^kJ$ proves
+the mixed equation; its forcing has degree $<qw/e$.
+\end{proof}
+
+\subsection{Gauss degrees at every Frobenius specialization}
+\label{ch:nov24-gauss-all-fields}
+\begingroup
+
+Let $q$ be any prime power, $e=q-1$, $D_j=\sum_{r=1}^j q^r$,
+$D_0=0$, and $\ell_j=\prod_{r=1}^j(\theta-\theta^{q^r})$.
+For the degree-$j$ monic power sum put $\nu_j(a)=v_\infty S_j(a)$,
+with $v_\infty\theta=-1$. The polynomials interpolating
+$\ell_j^aS_j(a)$ are defined by
+\[
+ P_a(y)=[z^{a-1}]\left(1-\sum_{i\ge0}g_i(y)z^{q^i}\right)^{-1},
+ \quad
+ g_i(y)=\frac{\prod_{r=1}^i(\theta^{q^i}-y^{q^r})}
+               {\prod_{r=0}^{i-1}(\theta^{q^i}-\theta^{q^r})},
+ \quad g_0=1 .
+\]
+\begin{theorem}\label{round:gauss}
+For every $a\ge1$ and $j\ge0$,
+\[
+ \deg_\theta P_a(\theta^{q^j}X)=D_j a-\nu_j(a).
+\]
+The initial polynomial in $X$ is therefore nonzero at $X=1$.
+\end{theorem}
+Here the Gauss degree in $\theta$ is the maximum over the
+coefficients in $X$. The result applies even when successive
+minimum-weight digit assignments for the different $j$ are
+incompatible. We use Sheats's minimum theorem within one degree
+at a time.
+\begin{proof}
+Use the Gauss norm $|\theta|>1,\ |X|=1$, with residue of $X$
+transcendental over $\mathbb F_q$, and extend it to an algebraically
+closed complete valued field. Fix $j\ge1$. Take $N\ge j$ so large
+that truncation of the additive polynomial
+$F(z)=\sum_{i=0}^N g_i(\theta^{q^j}X)z^{q^i}$ does not affect
+the coefficient of $z^{a-1}$.
+
+Write $\gamma=D_j-j$ and $b_k=D_k-k$ for $k\ge0$, $b_k=0$
+for $k<0$. Each numerator factor of $g_i$ has degree the
+maximum of its two monomial degrees, even in a tie, because
+$X$ is transcendental. Summing gives
+\[
+ \deg_\theta g_i(\theta^{q^j}X)
+   =\sum_{r=1}^i(q^{j+r}-q^i)_+
+   =q^i(\gamma-b_{j-i}).
+\]
+Every solution $\eta$ of $F(\eta)=1$ has
+$|\eta|=|\theta|^{-\gamma}$. Indeed at any smaller norm every
+nonconstant term is smaller than one, and at any larger norm
+the highest term is uniquely maximal. The Newton polygon of
+$F(z)/z$ also gives, for $1\le i\le j$, exactly $q^i-q^{i-1}$
+nonzero roots of $F$ of norm
+$|\theta|^{-(\gamma+j-i+1)}$. To verify the slopes, the change
+in the displayed coefficient degree divided by $q^i-q^{i-1}$
+is $\gamma+(b_{j-i+1}-q b_{j-i})/e=\gamma+j-i+1$.
+After $i=j$ this slope is $\gamma$. The strict changes before
+then give the stated multiplicities.
+
+Choose one root $\lambda_i$ of each of the first $j$ norms.
+Their distinct norms make them independent over $\mathbb F_q$.
+They span a subspace of the kernel of $F$ by additivity.
+Partition the roots of $F(z)=1$ into its affine cosets. For
+any representative $\eta$,
+$|\lambda_i/\eta|=|\theta|^{-(j-i+1)}<1$.
+As $F'=1$, the logarithmic derivative of $1-F$ gives
+$P_a(\theta^{q^j}X)=\sum_{F(\eta)=1}\eta^{-a}$.
+Within each coset, expand
+\[
+ \sum_{\alpha_1,\dots,\alpha_j\in\mathbb F_q}
+ \eta^{-a}\left(1+\sum_i\alpha_i\lambda_i/\eta\right)^{-a}.
+\]
+Summation in the $\alpha_i$ requires each exponent $k_i$
+to be a strictly positive multiple of $e$. Lucas's theorem
+requires the $k_i$ and $a-1$ to add without a base-$p$ carry.
+Accordingly the degree of this sum is at most $\gamma a$
+minus the least admissible cost $\sum_i(j-i+1)k_i$.
+That minimum is $\nu_j(a)-ja$. Indeed expansion in the free
+coefficients of a degree-$j$ monic gives exactly the same
+costs, and Sheats's theorem gives a unique minimizing exponent
+assignment. For the exponent $-a$, truncate its $p$-adic digits
+above all places affecting any fixed trial cost, and apply
+Lemma~1.3 of \cite{Sheats}.
+This yields the upper bound $D_j a-\nu_j(a)$ for every coset
+and hence for their finite sum. Evaluation at $X=1$ is
+$\ell_j^a S_j(a)$, which attains the bound. When $j=0$ all
+$g_i(\theta X)$ are bounded and $P_a(\theta)=1$, giving the
+same assertion.
+\end{proof}
+\subsubsection*{The leading polynomial}
+Let $k_1,\ldots,k_j$ be the unique minimizing packets for the
+degree-$j$ power sum of $a$, and put $c_j=a+\sum_i k_i$.
+Write $P_b^0(X)$ for the limit at $y=\theta X$ and $R_{a,j}$
+for the leading polynomial of $P_a(\theta^{q^j}X)$. Then
+\begin{equation}\label{nov24-gauss-all-fields:explicit}
+ R_{a,j}(X)^{q^j}=\kappa X^{q(q^j a-c_j)/e}P_{c_j}^0(X),
+ \qquad\kappa\in\mathbb F_q^\times .
+\end{equation}
+For $q=p$, $c_j=C^j(a)$ is divisible by $q^j$, and
+$R_{a,j}=\kappa' X^{q(a-M)/e}P_M^0$ with $M=c_j/q^j$,
+by Frobenius on the affine-root power sums.
+
+Write $\eta=\theta^{-\gamma}u$ for a root of $F(\eta)=1$.
+For $0\le i\le j$ the leading form of $g_i$ is $(-1)^iX^{D_i}$.
+For $i>j$ it is $(-1)^jX^{q^{i-j}D_j}(1-X^{q^{i-j}})$.
+Thus $v=X^{D_j}\bar u^{q^j}$ satisfies
+\[
+ \mathcal E^0(v)=(-1)^j,\qquad
+ \mathcal E^0(v)=v+\sum_{i=1}^{N-j}(1-X)^{q^i}v^{q^i}.
+\]
+There is one coset of the small-root space for each solution $v$.
+Indeed equality of residues means the original roots differ by a
+kernel element of norm strictly less than $|\theta|^{-\gamma}$,
+and the reduced equation has $q^{N-j}$ distinct roots. Increase
+$N$ so this truncation does not affect $P_{c_j}^0$.
+
+Write $\lambda_i=\theta^{-(\gamma+j-i+1)}s_i$. At its norm the
+terms with indices $i-1,i$ alone lead. Their initial forms give
+$\bar s_i^{\,e}=X^{-q}$. The unique minimum-cost term in the
+coset sum has leading part proportional to
+$\bar u^{-c_j}\prod_i\bar s_i^{k_i}
+=\bar u^{-c_j}X^{-q(c_j-a)/e}$. Its nonzero scalar depends
+only on the packets and $a$. Take the $q^j$-th power and sum
+over the residues $v$. The factor from $\bar u$ is
+$X^{D_j c_j}v^{-c_j}$. The logarithmic derivative of
+$\mathcal E^0(v)-(-1)^j$ shows $\sum_v v^{-c_j}$ is $P_{c_j}^0$
+up to a nonzero scalar. Now $eD_j=q(q^j-1)$ gives \eqref{nov24-gauss-all-fields:explicit}.
+
+\endgroup
+\subsection{The first specialization of a singleton}\label{ch:general-chart}
+Write $i\preceq_p j$ if each base-$p$ digit of $i$ is at most the
+corresponding digit of $j$. For an even singleton $c=eC$, let $G_c^0(X)$
+denote the limit of $G_c(tX)$ as $t=\theta$ tends to infinity. Then
+\[
+ B(C)=\max\{u\le C/q: 0\le u\preceq_p C\},\qquad
+ L(c):=\ord_{X=1}G_c^0(X)=q(C-B(C)).
+\]
+At \(y=tX\), all these polynomials are bounded at \(t=\infty\).
+Put \(Y=1-X\). Then \(g_i(tX)\to Y^{q^i}\) for \(i\ge1\);
+each limiting \(P_a\) is one at \(X=1\).
+Writing \(\mathcal L(u)=\sum_{i\ge0}u^{q^i}\), the limiting
+\(G_c\) is
+\[
+ \sum_{s=0}^{C}(-1)^sY^{c+s}
+               [u^{c+s}]\mathcal L(u)^{qs}
+ =\sum_{s=0}^{C}(-1)^s\binom{qC}{C-s}Y^{c+s}.
+\]
+For the first identity expand the reciprocal of
+\(1+\sum_{i\ge1}Y^{q^i}z^{q^i-1}\).
+For the second, in the formal residue for the coefficient set
+\(u=v-v^q\), so \(du=dv\) and \(\mathcal L(u)=v\).
+The coefficient becomes
+\([v^{c-es}](1-v^e)^{-c-s-1}=\binom{qC}{C-s}\).
+By Lucas's theorem the largest admissible \(C-s\) is \(qB(C)\).
+Different \(s\) give different powers of \(Y\); the order at
+\(X=1\) is therefore exactly \(L(c)\).
+
+\begin{lemma}\label{third:mono}
+$L(eC)$ is nondecreasing in $C\ge0$, with $L(0)=0$.
+For every $p$-power $J$ and $0\le C<eJ$ one has $L(eC)\le e^2J$.
+\end{lemma}
+\begin{proof}
+Let $u=B(C+1)$. We have $qu\le C$: equality $qu=C+1$ would give
+$u>0$ a nonzero digit below the lowest nonzero digit of $C+1$, contrary
+to $u\preceq_p C+1$. Subtracting one from $C+1$ decreases its lowest
+nonzero digit and fills the places below it with $p-1$. Hence either
+$u\preceq_p C$ or $u>0$ and $u-1\preceq_p C$. Thus $B(C+1)\le B(C)+1$,
+which proves monotonicity. At $C=eJ-1$, all digits below $J$ are $p-1$.
+It follows that $B(C)=\lfloor C/q\rfloor$, since $C/q<J$. Hence
+$L(eC)=eC+(C\bmod q)\le e(C+1)=e^2J$ at this endpoint and below it.
+\end{proof}
+\subsection{Terminal bounds from singleton cutoffs}
+\label{round:critical}
+Write $y_s=\theta^{q^s}$, $D_s=q(q^s-1)/e$, and
+$\nu_s(a)=v_\infty S_s(a)$. At $y=y_s X$, the \emph{initial polynomial} is the
+coefficient of the highest power of $\theta$ in the Laurent expansion,
+with $X$ kept indeterminate. Write $R_{a,s}(X)$ for the initial polynomial
+of $P_a(y_sX)$. The Gauss degree formula in Section~\ref{ch:nov24-gauss-all-fields}
+gives its degree in $\theta$ as $D_sa-\nu_s(a)$ and gives $R_{a,s}(1)\ne0$.
+
+
+\begin{lemma}[Leading terms in the cutoff equation]\label{third:leading}\label{nov24-prefix-chart:lem:dominance}
+Let $F=\mathcal D_wg$ with $\deg_y F<qw/e$, $\deg_y g\le w/e$, $G=(\theta-y)^wg$ and
+$\delta=\mathcal S_w(F)$. At $y=y_jX$ normalize $F$ and $G$ by
+$\theta^{-D_jw}$, for any $j\ge0$. Call the negative of the resulting
+Gauss degree the \emph{level}, with level $+\infty$ for zero.
+Put $m=\min(\text{level of }F,v_\infty\delta)$. Then the level of $G$
+is at least $m$. At level $m$, its coefficient polynomial equals
+the contribution of the single term $[y^{w/e}]g\cdot y^{qw/e}$
+in $g(y^q)$ minus the coefficient polynomial of $F$. An absent
+term contributes zero. In particular, if $F$ has lower level than
+$\delta$ has valuation, $G$ and $-F$ have the same initial polynomial.
+\end{lemma}
+\begin{proof}
+Write $g=\sum g_i y^i$. Before normalization, the $i$th shifted term
+has $\theta$-degree $\deg_\theta g_i+q^{j+1}i$. For $ei<w$ this
+is strictly less than $\deg_\theta g_i+q^ji+q^jw$, which is at most
+the degree of $G(y_jX)$. For $ei=w$, its normalized degree is
+$\deg_\theta g_i+qi$, independent of $j$. Telescoping gives
+$\delta=\lim_{n\to\infty}\ell_{n-1}^{-w}g(y_n)$, so this last
+degree is $-v_\infty\delta$ when $g_i\ne0$, and $\delta=0$
+if there is no such coefficient. If $G$ had level less than $m$
+it would dominate the entire equation. At level $m$ all lower
+shifted terms consequently disappear. The case $F=0$ follows from
+injectivity of $\mathcal D_w$.
+\end{proof}
+
+\begin{lemma}[The singleton order]\label{round:oneorder}
+Let $e\mid a$ and $s\ge1$. Let $C_s(a)=a+\sum_i k_i$ for the minimizing
+digit packets of the degree-$s$ power sum. Then
+\[
+q^s\ord_1\!\left(R_{a,s}(X)-R_{a,s}(1)X^{qa/e}\right)
+ = L(C_s(a))\le \frac{q^s\nu_s(a)}{q^s-1},
+\]
+where $\ord_1$ denotes the order at $X=1$.
+\end{lemma}
+\begin{proof}
+For $e\mid b$, the inclusive singleton satisfies $P_b^0+G_b^0=X^{qb/e}$.
+Indeed $G_b+P_b=g_b(y^q)$, and at $y=\theta X$ Lemma~\ref{third:leading}
+bounds the multiplier because the forcing is bounded and the sum has valuation
+zero. Every term of the shift below the top therefore tends to zero.
+The remaining coefficient is one, since $H_b(\theta)=1$.
+Put $C=C_s(a)$, also divisible by $e$. The leading-polynomial
+identity \eqref{nov24-gauss-all-fields:explicit} gives
+\[
+ (R_{a,s}-R_{a,s}(1)X^{qa/e})^{q^s}
+ =-\kappa X^{q(q^sa-C)/e}G_C^0 .
+\]
+The monomial is a unit at one. For the upper bound put $D=D_sa-\nu_s(a)$.
+Since $P_a(\theta X)$ is bounded, a term of degree $i$ in $R_{a,s}$
+satisfies $(q^s-1)i\ge D$. Factoring out the smallest power of $X$,
+the degree left in the nonzero difference is at most
+$qa/e-D/(q^s-1)=\nu_s(a)/(q^s-1)$, as required.
+\end{proof}
+\begin{proposition}[The initial polynomial at positive specializations]\label{third:stairs}
+Let $I=(i_1,\ldots,i_r)$ be Eulerian and $s\ge1$. The level of its strict
+cutoff $G_I$ at $y=y_sX$ is
+\[
+ \Lambda_s(I)=\sum_{k=1}^r\nu_{\min(s,r-k)}(i_k).
+\]
+If $s\ge r$ its initial polynomial is a nonzero multiple of $X^{q\wt I/e}$.
+For $s<r$ its order at $X=1$ is $L(C_s(i_{r-s}))/q^s$.
+\end{proposition}
+\begin{proof}
+Write $I=(a,E)$ and $w=\wt I$. By induction on depth, the forcing
+$P_aG_E$ has level $\nu_s(a)+\Lambda_s(E)$. The first factor has
+initial order zero by Theorem~\ref{round:gauss}. For the empty tail
+use $G_\varnothing=1$ and $\Lambda_s(\varnothing)=0$.
+The valuation of $\Z(I)$ is $\sum_k\nu_{r-k}(i_k)$.
+The strict increase of $\nu_j(a)$ in $j$ gives three cases in
+Lemma~\ref{third:leading}. For $s\ge r$ the valuation is smaller
+than the forcing level, so only the shifted top monomial survives.
+For $s<r-1$ the forcing has smaller level, so it determines the
+initial polynomial and inherits the order of $G_E$ at one.
+
+For $s=r-1$ the levels tie. Here the tail has depth $s$, so its
+initial polynomial is a monomial by induction. After a monomial
+factor, the difference in Lemma~\ref{third:leading} is proportional
+to $R_{a,s}(X)-\lambda X^{qa/e}$. It is nonzero because
+$\deg R_{a,s}<qa/e$. Since $F_s(I)=0$ by strictness,
+$G_I(y_s)=0$, which forces $\lambda=R_{a,s}(1)$.
+The order identity of Lemma~\ref{round:oneorder} now gives
+$L(C_s(a))/q^s$. In each case the level is the indicated sum.
+\end{proof}
+
+\begin{theorem}[Terminal bounds]\label{round:bound}
+Let $T=(a,E)$ have an Eulerian tail of depth $d\ge1$ ending in $c$.
+For $\chi=\Li$, suppose each letter $s$ of $E$ satisfies
+$S_n(s)=\ell_n^{-s}$ for every $n$. If $T$ is Eulerian take $v=0$.
+Otherwise take a shortest preceding segment that makes its class
+vanish and let $v$ be its weight. Then $w=v+\wt T\le L(c)$, and
+\[
+ \begin{array}{ll}
+  c+1\le L(C_d(a))\le q^d\nu_d(a)/(q^d-1),&\chi=\Z,\\
+  c+1\le q^{d+1}p^{v_p(a)},&\chi=\Li .
+ \end{array}
+\]
+\end{theorem}
+\begin{proof}
+The tail has the same strict cutoff $G_E$ as a Thakur Eulerian
+tail, by hypothesis for $\Li$. Lemma~\ref{vis:local} gives
+$\mathcal D_wg=HP_a^\chi G_E$ with sum of valuation
+$V=\nu_d^\chi(a)+v_\infty\chi(E)>0$. At $y=\theta X$ each head
+polynomial is bounded and takes limiting value one at $X=1$.
+A nonempty Eulerian tail of depth at least two has positive valuation,
+so Lemma~\ref{third:leading} gives
+$G_{(b,F)}^0=-P_b^0G_F^0$ in the Thakur realization.
+Thus $G_E^0$ has order $L(c)$ at one. In the weak prefix recursion
+the forcing is bounded and the sum has valuation zero. Applied
+successively, the same lemma leaves just the top term in each
+$f_i(y^q)$, giving $H^0=X^{qv/e}$ since $H(\theta)=1$.
+The limit of the mixed forcing therefore has order $L(c)$.
+Since $V>0$ it is the negative of the limit of $(\theta-y)^wg$,
+divisible by $(1-X)^w$. This gives the first bound.
+
+At $y=y_dX$, $H$ still has level zero and initial monomial $X^{qv/e}$.
+Its top term already survives at $y=\theta X$, and increasing the
+scale makes it uniquely dominant. By Proposition~\ref{third:stairs},
+$G_E$ has level $v_\infty\chi(E)$ and monomial initial polynomial.
+Thus the forcing and the shifted top term of $g$ tie at level $V$.
+Removing a monomial, their difference is proportional to
+$R-\lambda X^{qa/e}$ with $R=R_{a,d}$ for $\Z$ and $R=1$ for $\Li$.
+It is nonzero by degree.
+
+At $\theta$ both the forcing and the multiplier $(\theta-y)^w$
+have order at least $c+1$: use $(y-\theta)^{c+1}\mid G_c$ for a
+singleton and $(y-\theta)^{\wt E}\mid G_E$ otherwise.
+Thus $q\ord_{y_1}g\ge c+1$. At $y_{i-1}$ for $2\le i\le d$,
+$q\ord_{y_i}g\ge\min(\ord_{y_{i-1}}g,\ord_{y_{i-1}}G_E)$.
+The same induction for the strict suffix gauges gives
+$q^i\ord_{y_i}g\ge c+1$ up to $i=d$. The corresponding factor
+$X-1$ survives in the initial polynomial, so $\lambda=R(1)$.
+For $\Z$ use Lemma~\ref{round:oneorder}. For $\Li$ the order of
+$1-X^{qa/e}$ at one is $q p^{v_p(a)}$, giving the second bound.
+\end{proof}
+
+\begin{lemma}[Terminal orders under proportionality]\label{terminal:interval}
+For positive multiples $c,d$ of $e$, if $L(c)<L(d)$ then $L(c)\le d$.
+Consequently, if $(a,E)$ and $(b,F)$ have nonempty Eulerian tails
+ending in $c,d$ and have proportional values after a common prefix,
+then $L(c)=L(d)$. For $\Li$ assume the same degree-factor identity
+on the tails as in Theorem~\ref{round:bound}.
+\end{lemma}
+\begin{proof}
+Write $c=eC$ and $B=B(C)$. We have $qB<C$: equality would put
+the least nonzero base-$p$ digit of $B$ below that of $C$, contrary
+to $B\preceq_p C$. Thus $L(c)=q(C-B)>c$. Consider a jump of
+the nondecreasing function $L(eC)$ between $C$ and $C+1$.
+We claim $B=\lfloor C/q\rfloor$. Otherwise $B+1\le C/q$.
+Put $j=v_p(C+1)$. Below position $j$ all digits of $C$ are $p-1$.
+The corresponding digits of $B$ must all be $p-1$ as well, since
+otherwise $B+1\preceq_p C$, contradicting maximality.
+At position $j$ the digit of $C$ is less than $p-1$, so adding
+one to $B$ and to $C$ gives $B+1\preceq_p C+1$. This precludes
+a jump. At a jump, therefore, $L(eC)=eC+(C\bmod q)\le e(C+1)$.
+Applying this at the first intervening jump proves the first assertion.
+
+Write $w=a+\wt E=b+\wt F$, using the weight grading. By the suffix
+theorem and Lemma~\ref{cut:prefix}, the residual difference is
+coinvariant. Its forcing is $P_a^\chi G_E-\lambda P_b^\chi G_F$. At $y=\theta X$
+its limit is divisible by $(1-X)^w$ by Lemma~\ref{third:leading}:
+both residual values have positive valuation, and the multiplier
+$(\theta-y)^wg$ contains this factor. The limit of each head
+polynomial equals one at $X=1$, and the respective tail orders are
+$L(c),L(d)$ by the first specialization in Theorem~\ref{round:bound}.
+If these orders differ, their minimum is at most the other terminal
+entry, hence strictly below $w$. The difference would have exactly
+this smaller order, a contradiction.
+\end{proof}
+
+\begin{lemma}[Coefficients at the first node]\label{short:nested-canonical}
+For any prime power $q$, let $E,F$ be Eulerian tails of positive depths $d,n$, let
+$w=a+\wt E=A+\wt F$, and suppose $(a,E)$ and $(A,F)$ are
+proportional with factor $\lambda$ after a common prefix.
+Let $F_\delta=P_aG_E-\lambda P_AG_F$ and put
+\[
+ L=\min\{\nu_1(a)+\Lambda_1(E),\ \nu_1(A)+\Lambda_1(F)\}.
+\]
+For $0\le k<w$ the coefficient $f_k=[z^k]F_\delta(\theta+z)$
+vanishes if $q\nmid k$ and satisfies $\deg_\theta f_k\le-k-L$
+if $q\mid k$. In particular, if both cutoffs vanish to order at
+least $v<w$, their coefficients $c_E,c_F$ at order $v$ satisfy
+\[
+             \deg_\theta(c_E-\lambda c_F)\le -v-L .
+\]
+For canonical tails $E_d(B,h), E_n(B',g)$
+with $v=Bq^{d-1}=B'q^{n-1}<w$ and $h\ne g$,
+\[
+ \lambda=(-1)^{n-d},\qquad
+ \max(h,g)\le\max\{B-\nu_1(a),B'-\nu_1(A)\}.
+\]
+\end{lemma}
+\begin{proof}
+Lemmas~\ref{cut:prefix} and~\ref{lift:gauge} give a cutoff equation for the residual
+difference $\delta$. Its forcing at $y=\theta^q X$ has level at
+least $L$ by Proposition~\ref{third:stairs} and
+Theorem~\ref{round:gauss}. Each residual has valuation at least $L$:
+its minimizing staircase uses $\nu_d(a)\ge\nu_1(a)$ at the head
+and $v_\infty\Z(E)\ge\Lambda_1(E)$ in the tail, and likewise on the
+other side. Lemma~\ref{third:leading} therefore gives
+$\deg_\theta g_\delta(\theta^q X)\le-L$. If
+$g_\delta(y)=\sum_j b_j(y-\theta^q)^j$, translation of $X$ by one
+preserves its Gauss degree, so $\deg_\theta b_j+qj\le-L$ for every $j$.
+At $y=\theta+z$ the cutoff equation gives
+$F_\delta(\theta+z)\equiv\sum_j b_j z^{qj}\pmod{z^w}$.
+This proves the coefficient bounds. At the first possible order $v$
+of the cutoffs, both head polynomials have value one at $\theta$,
+so $f_v=c_E-\lambda c_F$.
+For the canonical tails the product in Proposition~\ref{can:cutoffs}
+gives $c_E=(-1)^d/(\theta^h-\theta^v)$ and the analogous formula for
+$c_F$. Their leading coefficients and $L>0$ give the asserted sign.
+The degree of the difference is then $\max(h,g)-2v$. Since
+$\Lambda_1(E)=v-B$ and $\Lambda_1(F)=v-B'$ (sum the first-degree
+valuations of the nonterminal entries using Lemma~\ref{can:interp}),
+the coefficient bound gives the last assertion.
+\end{proof}
+
+\begin{corollary}[The binary specializations]\label{all-depth-eulerian-lem:power}
+Let $q=2$, and write $H_b$ for the least power of two greater than $b$.
+Then $L(b)=H_b$, $P_b^0=X^{2b-H_b}$ and $G_b^0=X^{2b-H_b}(1+X)^{H_b}$.
+For $j\ge1$, let $\ell$ be the position of the $j$-th zero bit in $b-1$,
+counting positions from zero. Put $m=\ell+1-j$,
+$B=\lfloor(b-1)/2^{\ell+1}\rfloor$ and $K_{b,j}=2^mH_{B+1}$. Then
+\[
+ R_{b,j}(X)=X^{2b-K_{b,j}},\qquad L(C_j(b))=2^jK_{b,j}.
+\]
+\end{corollary}
+\begin{proof}
+Write $b=N+x$ with $N$ dyadic and $0\le x<N$. In the singleton
+binomial formula in Section~\ref{ch:general-chart}, the integer $u$ with
+$u\preceq_2 b$ and $2u\le b$ runs through precisely the binary submasks
+of $x$. With $Y=1-X$ the formula is therefore
+$G_b^0=\sum_{u\preceq_2 x}Y^{2b-2u}=Y^{2N}(1+Y^2)^x
+=Y^{2N}X^{2x}$. The inclusive formula just proved gives $P_b^0$.
+In the binary minimum each packet uses one of the first $j$ available
+digit units, the smallest in the most expensive slot. Adding them fills
+all zero bits through position $\ell$ in $b-1$, so
+$C_j(b)=2^{\ell+1}(B+1)$. Put $M=C_j(b)/2^j$. Then $H_M=K_{b,j}$.
+The prime-field form of \eqref{nov24-gauss-all-fields:explicit} now gives
+$R_{b,j}=X^{2(b-M)}P_M^0=X^{2b-K_{b,j}}$. Finally $H_{2^j M}=2^jH_M$.
+\end{proof}
+
+
+\subsubsection*{A comparison with a common prefix}
+\begin{lemma}\label{nov24-prefix-chart:thm:criterion}
+Let $S=(a,E)$ and $T=(A,F)$ have equal weight $w$ and nonempty
+Eulerian proper tails. At $j=1$ let $L_S,L_T$ be the levels of $P_aG_E,P_AG_F$.
+Suppose $L_S\ne L_T$, both residual valuations exceed
+$L=\min(L_S,L_T)$, and the forcing term of level $L$ has initial
+order $R$. If $w>qR$, no nonempty common prefix gives proportionality.
+\end{lemma}
+\begin{proof}
+Let $b$ be the last prefix entry. By Lemma~\ref{cut:prefix} the
+differences $\delta_0,\delta_1$ retaining respectively none and only
+$b$ of the prefix are coinvariant. Their forcing terms
+are $F_0=P_aG_E-\lambda P_AG_F$ and $F_1=P_bG_{\delta_0}$.
+Lemma~\ref{third:leading} gives level $L$ and order $R$ for $G_{\delta_0}$,
+so $F_1$ has level $\nu_1(b)+L$ and order $R$. Both values defining
+$\delta_1$ have valuation $>\nu_1(b)+L$, so $g_{\delta_1}(\theta^qX)$
+also has initial order $R$. But
+\[
+ g_{\delta_1}(y^q)=(\theta-y)^{b+w}g_{\delta_1}(y)
+               +P_b(y)(\theta-y)^wg_{\delta_0}(y)
+\]
+forces multiplicity at least $\lceil w/q\rceil$ at $y=\theta^q$.
+The factor survives passage to the initial polynomial.
+\end{proof}
+
+\subsection{Direct comparisons by degree chains}\label{ch:main}
+
+\subsubsection*{Two final entries over an arbitrary finite field}
+A packet for $a$ is a positive multiple of $e=q-1$ whose base-$p$
+digits add to $a-1$ without a carry. Write $m_a$ for the smallest
+packet and $C_a=a+m_a$. The free-coefficient expansion in
+Theorem~\ref{round:gauss} gives $\nu_1(a)=C_a$ and
+\[
+ [\theta^{-l}]S_1(a)=
+ \begin{cases}-\binom{-a}{l-a},&l-a>0,\ e\mid l-a,\\0,&\text{otherwise}.\end{cases}
+\]
+Lucas's rule makes this coefficient nonzero precisely when $l-a$ is a packet.
+
+\begin{lemma}\label{main-lem:packet}
+Let $q=p^f$. Group digit units $p^i$ by the class $i\bmod f$ and let
+$n_i$ count the units in class $i$. If all the rotated sums
+$V_j=\sum_{k=0}^{f-1}p^kn_{j+k}$ are at least $e$, the units contain
+a nonempty submultiset of sum divisible by $e$. In particular the
+carry-free union of two positive $e$-divisible packets still contains
+such a submultiset after deletion of any one digit position.
+\end{lemma}
+\begin{proof}
+This is the one-packet case of the digit criterion in
+\cite[Proposition~4.3 and Lemma~4.5]{Sheats}. Here is a direct argument.
+Rotate to minimize $V_0$. For $1\le k<f$ the lower denominations have total
+$T_k=\sum_{i<k}p^in_i=(p^kV_k-V_0)/e\ge p^k-1$.
+Hence successively adjoining the coins of denomination $p^k$ leaves
+no gaps in the attainable interval $[0,V_0]$. In particular $e$ is
+attainable, and rotation preserves divisibility. Each original packet
+contributes a positive multiple of $e$ to each rotated sum. A single
+digit position contributes at most $(p-1)p^{f-1}\le e$, proving the last assertion.
+\end{proof}
+
+\begin{theorem}\label{main-th:two}
+For every common prefix $U$, every $\lambda\in\F_q^\times$, and all
+$a\ne b$, $c,d>0$ with positive $a,b$,
+$\Z(U,a,c)\ne\lambda\Z(U,b,d)$.
+\end{theorem}
+\begin{proof}
+Distinct $C_a,C_b$ give distinct staircase valuations. Suppose
+$C_a=C_b=C$ and exchange the sides so that $\nu_2(a)\le\nu_2(b)$.
+The least packets $m_a,m_b$ are digitwise incomparable, since a
+proper subpacket of either would contradict its minimality.
+The carry-free decompositions $C-1=(a-1)+m_a=(b-1)+m_b$
+therefore give a digit position $x$ with $(a-1)_x<(b-1)_x$.
+Choose minimizing degree-two packets $k_1,k_2$ for $a$, so that
+$\nu_2(a)=2a+k_1+2k_2$. By Lemma~\ref{main-lem:packet}, their union
+contains a packet $K$ avoiding $x$. At $l=a+K$ the coefficient of
+$S_1(a)$ is nonzero. The coefficient of $S_1(b)$ vanishes since
+$(l-1)_x=(a-1)_x<(b-1)_x$. Thus
+\[
+ \val(S_1(a)-\lambda S_1(b))\le l\le a+k_1+k_2
+       <\min(\nu_2(a),\nu_2(b)).
+\]
+The chains with penultimate degree one have terminal factor one and
+share the sum of all prefix chains above degree one. This prefix sum
+has its staircase valuation. Every chain with larger penultimate
+degree has at least that prefix valuation, and its penultimate factor
+has valuation at least $\min(\nu_2(a),\nu_2(b))$. Hence the
+degree-one discrepancy survives.
+\end{proof}
+
+\subsubsection*{Binary degree costs}
+For $q=2$, let $u_1<u_2<\cdots$ be the binary place values missing from
+$x-1$. In degree $n$ the least-cost assignment puts the $n$ smallest
+units at the $n$ distances below the leading coefficient, in reverse order. Thus
+\begin{equation}\label{direct:binary-cost}
+ \nu_n(x)=nx+\sum_{i=1}^n(n+1-i)u_i.
+\end{equation}
+Write $h=2^{v_2(x)}$, $x+h=Bm$ with $m$ odd and $B$ a power of two.
+The missing units of $x-1$ are $h,Bz_1,Bz_2,\ldots$, where the $z_i$
+are the missing units of $m-1$ and $z_1=1$. Consequently $\nu_n(x)$
+depends only on $Bm$, and its successive gaps are
+$g_n(x)=\nu_{n+1}(x)-\nu_n(x)=B(m+\sum_{i=1}^nz_i)$ for $n\ge0$.
+
+\section{Carlitz multiple polylogarithms at ones}\label{joint:li}
+The identity $S_n(eh)=\ell_n^{-eh}$ for every $p$-power $h\ge1$
+is the case $B=qh$, $g=h$ of Lemma~\ref{can:interp}. In particular
+strict cutoffs agree in the two realizations on words in these letters.
+
+\begin{proposition}[When the two evaluations coincide]\label{joint:overlap}
+For a fixed index $I$, $\Z(I)$ and $\Li(I)$ are proportional over
+$\F_q$ precisely when $s/p^{v_p(s)}\le q$ for every entry $s$ of $I$.
+Their values then agree.
+\end{proposition}
+\begin{proof}
+Write $s=p^jm$ with $p\nmid m$. For $m\le q$ the interpolation
+series in Lemma~\ref{lift:interpolation} gives $P_m=1$; Frobenius
+gives $S_n(s)=\ell_n^{-s}$ in every degree. For $m>q$, at $y=y_1$
+the same series is $[z^{m-1}](1-z-g_1z^q)^{-1}$ with
+$g_1=-(\theta^q-\theta)^{q-1}$. Its coefficient of $g_1$ is
+$m-q\ne0$, so $P_m(y_1)$ is nonconstant in $\theta$.
+The Gauss degree of $P_m(y_nX)$ is nondecreasing with $n$, as a
+maximum of $\deg_\theta([y^i]P_m)+q^n i$.
+Theorem~\ref{round:gauss} and Frobenius now give
+$\nu_n(s)<D_n s$ for every $n\ge1$.
+
+If any nonterminal entry fails the test, the Thakur staircase has
+strictly smaller valuation. If only the terminal entry $s$ fails,
+the two staircases coincide as degree summands, so proportionality
+would have scalar one. The difference of the two singleton cutoffs
+is zero through $N=1$, and for $N\ge2$ has valuation $\nu_1(s)$:
+its degree-one term has that valuation, and all later terms have
+strictly greater valuation. The common preceding degree factors
+allow Lemma~\ref{base:prefix} to propagate this discrepancy to $I$.
+\end{proof}
+
+\begin{proposition}\label{li:visibility}
+A nonempty index has zero class for $\Li$ precisely when it is Eulerian.
+The Eulerian indices of depth $d$ are
+\[
+      (eh,eqh,\ldots,eq^{d-1}h),\qquad h=p^j,\ j\ge0,
+\]
+and, for $q=2$, $d\ge2$, also $(h,h,2h,\ldots,2^{d-2}h)$
+(with $(h,h)$ in depth two).
+\end{proposition}
+\begin{proof}
+The first family has the cutoffs of $E_d(qh,h)$ in
+Proposition~\ref{can:cutoffs}. Its numerator and the Thakur singleton
+numerator of the same weight have the same degree, so their ratio
+at $y_n$ tends to the ratio of their leading coefficients in $K^\times$.
+The singleton is Eulerian. The binary family has the same cutoffs
+as its Eulerian Thakur word \cite[Theorem~3.2 and \S5, (9)]{LRT}.
+It remains to force this list.
+
+For Eulerian $T=(a,E)$ take $v=0$. To test an invisible
+non-Eulerian word take its shortest obstruction $T$ and preceding
+weight $v>0$ as in Lemma~\ref{vis:local}. In both cases $e\mid a,v$.
+If $E$ is empty, the mixed sum has valuation zero. At $y=\theta X$
+the forcing $H$ has limit $X^{qv/e}$ by the weak-prefix argument in
+Theorem~\ref{round:bound}. Lemma~\ref{third:leading} makes the
+limit of $(\theta-y)^{v+a}g$ equal to
+$X^{q(v+a)/e}-X^{qv/e}$, since the multiplier vanishes at one.
+It follows that $v+a\le q p^{v_p(a)}$. Writing
+$a=e p^{v_p(a)}m$, $p\nmid m$, gives $em\le q$, hence $m=1$
+(when $q=2$, $m$ is odd).
+
+Induct on depth for the Eulerian classification. A nonempty
+Eulerian $E$ on the list ends in $eB$, $B$ a $p$-power, with
+$L(eB)=qB$ by Section~\ref{ch:general-chart}. Its letters have
+identical degree factors in the two realizations. Theorem~\ref{round:bound}
+therefore gives
+\[
+       v+a+\wt E\le qB,\qquad eB+1\le q^{d+1}p^{v_p(a)},
+            \quad d=\operatorname{dep}E.
+\]
+The additional binary tail already weighs $qB$ and cannot occur.
+A geometric tail has weight $qB-h$ with $h=B/q^{d-1}$, so $a+v\le h$.
+The second bound forces $p^{v_p(a)}\ge h/q$, since the preceding
+power $h/(pq)$ is at most $eh/q^2$. Hence $qa/(eh)$ is a positive
+integer at most $q/e$. It is one, giving the next geometric word,
+or it is two with $q=2$, $a=h$ and $v=0$, giving the additional
+binary family. This proves necessity when $v=0$. For a shortest
+obstruction its proper suffixes are now classified, and $v>0$ leaves
+only a geometric word, already Eulerian. Finally every positive
+Eulerian value belongs to $(z)$ by Section~\ref{sec:algebra}.
+\end{proof}
+
+\begin{proposition}\label{li:comparison}
+For two equal-weight residual words $(a,E),(b,F)$ with distinct
+heads and nonempty Eulerian polylogarithmic tails, every common
+prefix preserves linear independence over $\F_q$.
+\end{proposition}
+\begin{proof}
+Under proportionality, Lemma~\ref{terminal:interval} and
+Proposition~\ref{li:visibility} give a common terminal entry $eB$:
+the order of such a terminal is $qB$. Put $t=w-qB$ for the common
+residual weight $w$. For any word $I=(s_1,\ldots,s_r)$ its staircase
+gives
+\[
+ M(I):=\sum_i q^{r-i}s_i=\wt I+(e/q)v_\infty\Li(I).
+\]
+For a tail of depth $d$ let $\epsilon=1$ for the geometric family,
+$\epsilon=0$ for the additional binary family. Its head in the
+residual word is $t+\epsilon B/q^{d-1}$. Substituting the displayed
+families into $M$ gives
+\[
+                 M_d=q^dt+(de+1+e\epsilon)B .
+\]
+At equal depths, equal $M_d$ forces the same type, hence the same
+tail and head. At depths $n>d$, if a binary additional type occurs
+then $t>0$ and $n-d+\epsilon_n-\epsilon_d\ge0$. Otherwise both
+types are geometric and positivity of the deeper head gives
+$t>-B/q^{n-1}$. Writing $m=n-d$, we obtain
+\[
+ M_n-M_d> eB\left(m-\sum_{j=0}^{m-1}q^{-j}\right)\ge0 .
+\]
+In both cases the deeper residual has strictly larger $M$.
+Reattaching the prefix raises this difference, or leaves it unchanged
+for the empty prefix. Equal weights now rule out equal valuations.
+\end{proof}
+
+\section{Eulerian indices over the binary field}\label{sec:binary-classification}
+Throughout this section $q=2$ and a dyadic integer is a positive power of two.
+Every singleton is Eulerian. Common dyadic scaling preserves and reflects
+Eulerianity: if $z\in\F_2((\theta^{-1}))$ and $z^2\in K$, then
+$d(z^2)/d\theta=0$ gives $z^2\in K^2$, hence $z\in K$. Apply this
+to the ratio with the singleton of the same weight.
+
+\subsection{Eulerian doubles}\label{ch:classification}
+\begin{theorem}\label{classification-thm:main}
+The Eulerian doubles are the common dyadic multiples of
+\[
+ (2^j-1,2^j),\quad(2^j,3\cdot2^j-1)\quad(j\ge1),\qquad
+ (1,1),\ (1,3),\ (3,5).
+\]
+\end{theorem}
+Write $C\le c<2C$ with $C$ dyadic, $h=\lb(b)=2^{v_2(b)}$ and $w=b+c$.
+\begin{lemma}\label{classification-lem:range}
+For an Eulerian double $(b,c)$, one has $w\le2C$,
+$c+1\le 2K_{b,1}$, and $b=C$ or $b=C-h$.
+\end{lemma}
+\begin{proof}
+The first two bounds are Theorem~\ref{round:bound} and
+Corollary~\ref{all-depth-eulerian-lem:power}. They imply $b\le C$.
+If $b<C$, then $b+h\le C$. Strict inequality gives
+$K_{b,1}=hH_{(b+h)/(2h)}\le C/2$, contradicting $c+1\le2K_{b,1}$.
+\end{proof}
+
+For the missing units of $a-1$, let $V_j(a)$ be the sum of the first
+$j$ units and set $M_a(t)=\sum_{j\ge1}(t-V_j(a))_+$, where
+$(x)_+=\max(x,0)$. The binary valuation formula
+\eqref{direct:binary-cost} gives $\min_{n\ge0}(\nu_n(a)-n(a+t))=-M_a(t)$.
+\begin{lemma}\label{classification-lem:finitepart}
+If $(b,c)$ is Eulerian and $w$ is odd, then $M_b(c)=b+M_c(b)$.
+\end{lemma}
+\begin{proof}
+Put $x=\theta$, use a star for substitution $\theta=x^{-1}$, and work
+at $x=0$. Reversing all nonzero binary polynomials of degree $<n$ gives
+$x^{(n-1)a}F_n(a)=F_n^*(a)$. For $B_a=(1+x^a)\Z^*(a)$ this yields
+\[
+ x^{na}S_n(a)+B_a
+ =x^aS_n^*(a)+(1+x^a)\sum_{j>n}S_j^*(a).
+\]
+Its order is $a+\nu_n(a)$, since $\nu_{n+1}(a)-\nu_n(a)>a$.
+Also $\ord_x(F_n^*(a)+\Z^*(a))=\nu_n(a)$.
+Subtract $Lx^{-nw}$, $L=x^cB_b\Z^*(c)$, from the $n$th summand
+$S_n(b)F_n(c)$. The two errors, obtained by changing one factor
+at a time, have orders
+\[
+ c+b+\nu_n(b)-nw,\qquad c+\nu_n(c)-nw.
+\]
+The first is absent at $n=0$, where its formal order $c+b$ exceeds
+the second minimum $\le c$.
+
+Summing the errors and the geometric correction $L/(1+x^{-w})$
+gives zero. Indeed the Eulerian cutoff is $\ell_n^{-w}G_{bc}(x^{2^n})$
+by Lemma~\ref{short:strict}. Both $\ell_n/x^n$ and $G_{bc}(x^{2^n})$
+approach their limits with error order $2^n+O(1)$ or higher.
+Thus subtracting the divergent multiple of $x^{-nw}$ from the
+cutoff leaves zero in the limit. The geometric correction has order
+$c+w>c$. Both error minima are unique, since a tie requires
+$t=V_j(a)$ and then $a+t$ is even. They must therefore agree,
+giving $c+b-M_b(c)=c-M_c(b)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{classification-thm:main}]
+Divide out common powers of two. If $b$ is even, then $c$ is odd and
+Lemma~\ref{classification-lem:range} gives $b=C-h$, $c=C+d$ with
+$0<d<h$ odd. The first two missing sums for $b$ are $h,h+C$,
+so $M_b(c)=c-h$ and Lemma~\ref{classification-lem:finitepart} gives
+$M_c(b)=d$. The missing units of $c-1$ below $C$ sum to $C-d$,
+and the sum before the last unit $C/2$ is $f=C/2-d>0$.
+This contributes $b-f=C/2-h+d\ge d$. Hence $h=C/2$ and $f$
+is the only positive preceding sum. Thus $f=h-d$ is both odd and
+dyadic, giving $f=1$ and $c=3b-1$.
+
+For odd $b$ the range lemma leaves $(1,1)$ or $b=C-1$, $c=C,C+1$.
+To exclude $c=C+1$ with $C=2^k$, $k\ge3$, write $w=2C$.
+Eulerianity and Lemma~\ref{lift:kernel} give
+\begin{equation}\label{classification-eq:gauge}
+  P_{C-1}G_{C+1}+r=\mathcal D_w g,\qquad \deg g<w,
+\end{equation}
+since $P_w=1$. Take a prime $\theta=\alpha$ of exact degree $k$.
+Among $g_1,\ldots,g_k$ in Lemma~\ref{lift:interpolation}, only $g_k$
+has a pole, of order one. In $G_{C+1}=[z^{C+1}]z/E_y(z)$ its
+coefficient is $[z^2](1+\sum_{i<k,\,i\ge1}g_i z^{2^i-1})^{-2}=g_1^2$.
+The product formula of Lemma~\ref{can:interp}, with $B=C,g=1$,
+therefore gives the residue of $P_{C-1}G_{C+1}$ up to a nonzero scalar as
+\[
+ F(y)=(\alpha+y^C)(y^4+\alpha^4)
+       \prod_{i=1}^{k-1}(\alpha+y^{2^i})^2 .
+\]
+The coefficients of $g,r$ have at most simple poles: a higher leading
+residue would give $\mathcal D_w h=\text{constant}$ after specialization,
+impossible for $0\ne h$ of degree $<w$ since $\deg\mathcal D_w h=w+\deg h$.
+Taking residues now gives $h(y^2)+(\alpha^2+y^{2C})h(y)=F(y)+\text{constant}$.
+Thus $\deg h=C$. The coefficient of $y^{2C+j}$ for $j>0$ is $[y^j]h$;
+as $F\in\F_{2^k}[y^4]$, so is $h$.
+
+Set $u=y^4$, $m=C/4$ and $\lambda=\alpha^2$. Apart from the constant,
+the new right side is $(\alpha+u^m)(u+\alpha^4)V(u)$ with
+$V(u)=\prod_{i=0}^{k-2}(\lambda+u^{2^i})$.
+On the left $h_0(u^2)+(\lambda+u^{2m})h_0(u)$ with $\deg h_0=m$
+has zero coefficient at the odd degree $m+1<2m$.
+On the right, $[u^j]V=\lambda^{k-1-\pop(j)}$ for $j<2m$, so this
+coefficient is $\lambda^{k-3}(\alpha+\lambda)(\lambda+\alpha^4)\ne0$.
+This proves necessity. The Eulerian evaluations for all listed pairs
+are recorded in \cite[\S6.2]{CPY}.
+\end{proof}
+
+\subsection{Arbitrary depth}\label{ch:all-depth-eulerian}
+\begin{theorem}\label{all-depth-eulerian-thm:list}
+In depth $r\ge3$, the Eulerian indices are precisely
+\begin{enumerate}
+\item $(T-d,T,2T,\ldots,2^{r-2}T)$, where $T$ is dyadic and
+$d=0$ or $d$ is dyadic with $d\le T/2$;
+\item the common dyadic multiples of $(1,3,4,8,\ldots,2^{r-1})$;
+\item in depth three, the common dyadic multiples of $(1,2,5)$.
+\end{enumerate}
+\end{theorem}
+For an Eulerian index $(a,E)$ of depth $r\ge2$ with last entry $c$, the endpoint bounds are
+\begin{equation}\label{all-depth-eulerian-lem:bounds}
+ w\le H_c,\qquad c+1\le2^{r-1}K_{a,r-1}
+\end{equation}
+by Theorem~\ref{round:bound} and Corollary~\ref{all-depth-eulerian-lem:power}.
+\begin{lemma}\label{all-depth-eulerian-lem:bits}
+For $j\ge2$ and $1\le a\le T=2^n$, $K_{a,j}\le2T$ with equality only
+at $a=T$. If $K_{a,j}>T/2$, then $a=T$ or $a=T-d$ with $d\le T/2$ dyadic.
+\end{lemma}
+\begin{proof}
+Let $e$ count the missing units of $a-1$ below $T$. If $e<j$, the
+$j$th missing unit is $2^{n+j-e-1}$, and the binary specialization
+formula gives $K_{a,j}=2T/2^e$. For $e=0,1$ this gives the two
+stated shapes. Otherwise, if $e\ge j$, that unit is $2^l<T$ and
+$\lfloor(a-1)/2^{l+1}\rfloor+1\le2^{n-l-1}$. The same formula gives
+$K_{a,j}\le2T/2^j\le T/2$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{all-depth-eulerian-thm:list}]
+Induct on the depth, starting with Theorem~\ref{classification-thm:main}.
+The tail $E$ is Eulerian by suffix inheritance \cite[Corollary~4.2.3]{CPY}.
+Let $C\le c<2C$ be dyadic and put $h=2C-\wt E$.
+The first bound in \eqref{all-depth-eulerian-lem:bounds} gives
+$0<a\le h$. Thus tails of weight $2C$, including the exceptional
+tails of depth at least three, cannot occur.
+
+In the remaining canonical case the tail is $(N-h,N,\ldots,2^{r-3}N)$,
+where $0<h\le N/2$ is dyadic and $C=c=2^{r-3}N$.
+The second bound in \eqref{all-depth-eulerian-lem:bounds} gives
+$K_{a,r-1}>N/4$. By Lemma~\ref{all-depth-eulerian-lem:bits} with $T=h$,
+one must have $h=N/4$ or $N/2$. At $h=N/4$ dyadicity forces
+$K_{a,r-1}=2h$, hence $a=h$, giving the second family.
+At $h=N/2$, put $T=h$. The tail is $(T,2T,\ldots)$ and $K_{a,r-1}>T/2$
+forces $a=T$ or $T-d$, giving the first family.
+
+The sole other positive-deficit tail on the list is a double
+$(t,3t-h)$ with $0<h\le t/2$ dyadic. Here $C=2t$ and
+$K_{a,2}>t/2$. Since $a\le h$, the same lemma gives $a=h=t/2$,
+producing precisely the third family. Conversely the displayed
+evaluations, up to Frobenius, are those in \cite[\S6.2]{CPY}.
+\end{proof}
+
+\section{Binary tails and unequal residual depths}\label{sec:binary-comparison}
+
+\subsection{Common prefixes and the terminal entry}\label{ch:prefix-extension}
+Throughout this section \(q=2\). Write \(V(W)=\val\Z(W)\),
+\(H(n)=2^{\lfloor\log_2 n\rfloor+1}\) and \(D_x=x+\lb(x)\), with
+\(\lb(x)=2^{v_2(x)}\). For a linear combination of weight \(w\), we
+allow the Eulerian subspace \(K\widetilde\pi^w\) to include zero.
+Let \(U\) be a possibly empty prefix. Assume, toward a contradiction,
+that \(\Z(U,S)=\Z(U,T)\), that \(S\ne T\), and that the proper
+suffixes of \(S\) are Eulerian.
+
+The residual weights agree by the weight grading. By Lemma~\ref{cut:prefix},
+every proper suffix of $T$ is Eulerian, and the difference obtained
+by retaining any terminal segment of $U$ is coinvariant. In particular
+$\Z(S)-\Z(T)$ belongs to $K\widetilde\pi^w$, where $w=\wt S=\wt T$.
+
+\begin{lemma}\label{depth-three-lem:terminal}
+If both residual depths are at least two, then their terminal entries lie in
+one interval \([N,2N)\) with a dyadic \(N\). Moreover
+\begin{equation}\label{primitive-comparisons-eq:signature}
+ X^{2w-\sum_iH(s_i)}(1+X)^{H(s_{\rm last})}
+ \equiv X^{2w-\sum_iH(t_i)}(1+X)^{H(t_{\rm last})}\pmod{(1+X)^w}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The congruence in the proof of Lemma~\ref{terminal:interval}
+and the binary formulas of Corollary~\ref{all-depth-eulerian-lem:power}
+give the displayed signature. The same lemma gives equal terminal
+orders $H(s_{\rm last})=H(t_{\rm last})$, as required.
+\end{proof}
+For \(t=w-2N>0\), cancel \((1+X)^{2N}\) in the congruence.
+Since \(\ord_{X=1}(X^m-1)=\lb(m)\) for \(m>0\), the sums of
+the \(H\)'s agree modulo the smallest power of two at least \(t\).
+Both proper tails have weight at most \(2N\), by the classification,
+so the heads are at least \(t\). Their \(H\)'s are multiples of
+this modulus, and the congruence also holds for the proper tails.
+
+\subsubsection{Staircase valuations}
+For \(F(x)=x+\lb(x)\), let \(\Phi_n(x)=\sum_{j=0}^{n-1}F^j(x)\).
+If \(u_1<u_2<\cdots\) are the dyadic units missing from \(x-1\),
+the binary power-sum formula (Section~\ref{ch:main}) gives
+\begin{equation}\label{primitive-comparisons-eq:greedy}
+ F^j(x)=x+\sum_{i=1}^j u_i,\qquad
+ \nu_n(x)=\val S_n(x)=\sum_{j=1}^nF^j(x)=\Phi_n(D_x).
+\end{equation}
+Thus the minimum chain \((r-1,\ldots,0)\) of a word of depth
+\(r\) is unique, with \(V(W)=\sum_i\nu_{r-i}(w_i)\).
+If \(T\) is deeper than \(S\), an assumed equality requires
+\(V(T)\le V(S)\), strictly when \(U\ne\varnothing\), since
+every prefix degree then increases. This disposes of singleton
+comparisons. For equal residual depths the two staircase valuations agree.
+
+Write \(\lb(x)=2^{v_2(x)}\), \(C_x=x+\lb(x)\), and \(U_x=\lb(C_x)\). The first two missing units are \(\lb(x),U_x\).
+Thus \(\nu_1(x)=C_x,\ \nu_2(x)=2C_x+U_x\).
+For every \(n\ge1\),
+\begin{equation}\label{primitive-comparisons-eq:low}
+ \lb(\nu_n(x))=U_x.
+\end{equation}
+Indeed \(\nu_n(x)=nC_x+(n-1)U_x+\sum_{j=3}^n(n+1-j)u_j\); divide by \(U_x\) and reduce modulo two.
+For a power of two \(M\), \(0<x<M\) gives \(\nu_n(x)\le(2^n-1)M\). To see this, at least one unit below \(M\) is missing in \(x-1\), and their total is \(M-x\). Before exhausting these units the increments in \eqref{primitive-comparisons-eq:greedy} are at most \(M\); after exhausting them the successive increments double from \(M\). Equality in the displayed bound holds if \(x=M-h\) with \(h<M\) a power of two. For \(x=M\) itself, \(\nu_n(M)=M(2^{n+1}-2)\).
+
+\subsubsection{Eulerian suffix data}
+For an Eulerian suffix \(T\) of depth \(d\ge2\) and terminal entry in \([N,2N)\), set \(K_d=N/2^{d-2}\), \(g=2N-\wt(T)\), and \(V(T)=\val\Z(T)\). Write \(L_1(T)=\sum_{i<d}D_{T_i}\). The following two rows record the consequences of the binary Eulerian classification that are needed:
+\[
+\begin{array}{c|c|c|c|c}
+ &g&\sum_{i=1}^d H(T_i)& V(T)&L_1(T)\\ \hline
+\mathrm A&0\text{ or a power of two }\le K_d/2&4N-K_d&2N(d-2)+K_d&2N-K_d\\
+\mathrm B&0&4N&2N(d-1)&2N.
+\end{array}
+\]
+Here \(K_d\) is an integer power of two for every suffix that occurs. The entries of a type A suffix with \(g>0\) are all divisible by \(g\); those of a type B suffix are divisible by \(K_d\). To verify the table, the canonical list has the form
+\((K_d-g,K_d,2K_d,\ldots,N)\) for \(g>0\).
+In depth two the extra possibility is \((N/2,3N/2-g)\) for \(g<N/2\). The zero-deficit type A possibilities are the scaled \((1,3)\) and \((3,5)\) in depth two, the scaled \((1,3,4,\ldots,N_0)\) at higher depth, and the additional scaled \((1,2,5)\) at depth three. Type B is \((K_d,K_d,2K_d,\ldots,N)\). The empty interior progressions in these formulas are interpreted according to the specified depth. For the canonical family the first valuation contribution is \(2N-K_d\) and each following nonterminal at position \(i\ge2\) contributes \(2N-2^{i-1}K_d\). The zero-deficit type A family beginning with scaled \((1,3)\) has the same two initial contributions in sum as the canonical family, by \(\nu_n(3)=2(2^{n+1}-2)\); in the type B family replace the first contribution by \(4N-2K_d\). The exceptional pairs and triple follow at once from \eqref{primitive-comparisons-eq:greedy}. These lists are the known Eulerian constructions described in \cite[\S6.2]{CPY}; the necessity of the lists is the separate classification result of Sections~\ref{ch:classification} and~\ref{ch:all-depth-eulerian}.
+
+The last column follows by summing \(D_{T_i}\) over the
+nonterminal positions. In the canonical family the first contribution
+is \(K_d\). The two initial entries of a scaled \((1,3,\ldots)\)
+give the same sum as the canonical pair, and the exceptional
+doubles and triple follow by substitution. Every penultimate entry \(b\)
+has \(K_{b,1}=N\), except that \(K_{N,1}=2N\) for the double \((N,N)\).
+
+\subsection{First coefficients of the binary Eulerian tails}\label{binary:jets}
+Let an Eulerian tail have depth $k\ge2$ and terminal entry in $[N,2N)$.
+Put $v=2N$, $B=N/2^{k-2}$, $T=\theta^v$ and $Y=\theta^B$.
+The positive-deficit tails in the classification are the canonical
+$C_g=E_k(B,g)$ and, at $k=2$, $N_g=(B/2,3B/2-g)$.
+The zero-deficit tails are
+\[
+ I=(B,B,2B,\ldots,N),\qquad II=(B/2,3B/2,2B,\ldots,N)
+\]
+and the isolated $Y_2=(3J,5J)$ at $k=2$, $J=B/4$, and
+$Y_3=(J,2J,5J)$ at $k=3$, $J=B/2$. Only integral indices occur.
+
+\begin{lemma}\label{binary:zero-coeff}
+For each of these tails $G_E$ vanishes to order $v$ at $\theta$.
+Write $c_E$ for its coefficient at that order. For positive deficit
+the coefficients are those of Proposition~\ref{can:cutoffs} and
+\eqref{short:equal-jet}. At zero deficit,
+\[
+ c_I=c_{II}=\frac{T+Y}{T(1+T)},\qquad
+ c_{Y_2}=c_{Y_3}=\left(\frac{1+\Delta}{\Delta^5}\right)^J,
+               \qquad \Delta=\theta^2+\theta ,
+\]
+where the last formula uses the $J$ of the indicated tail.
+\end{lemma}
+\begin{proof}
+The positive-deficit formulas follow from the cited cutoff identities,
+whose proofs hold also for $q=2$. For $I,II$ put $g=B,B/2$ respectively.
+Removing the first entry leaves $E_{k-1}(2B,g)$.
+With $M(y)=D_{k-1}(y^{1/2})$ from Proposition~\ref{can:cutoffs}
+we have $c_{k-1}M(\theta)=T+Y$. Substituting the candidate gauge
+$c_{k-1}M b$ gives
+\[
+ b(y^2)+(T+y^B)b(y)=P_{2B-g}(y)/(\theta^g+T)=f_0+f_1y^B .
+\]
+Take $b=b_0+b_1y^B$ with $b_0=f_0/(1+T)$ and $b_1=(b_0+f_1)/T$.
+For $g=B$, $P_B=1$. For $g=B/2$, $P_{3B/2}=(X+y^B)/(X+Y)$
+with $X=\theta^{B/2}$ and $X^2=Y$. In both cases
+$b(\theta)=1/(T(1+T))$. The recurrence identifies the strict cutoff.
+
+For the other two tails Frobenius raises the base cutoff to its
+$J$th power, so take $J=1$. With $z=(y+\theta)^2$,
+the singleton generating series gives $g_1=z/\Delta$,
+$g_2=z^2(z+\Delta^2)/(\Delta^3(1+\Delta))$ and
+$G_5=g_1^5+g_1^2g_2=z^4(z+\Delta)/(\Delta^4(1+\Delta))$.
+For $(3,5)$ the forcing $F=(1+g_1)G_5$ lies in $K[y^2]$.
+The weight-eight gauge consequently has the form $b(z)$ of degree
+at most four. In $b(z^2+\Delta^2)+z^4b(z)=F$, comparing degrees
+$7,6,4$ yields $b(0)=[z^4]F+[z^6]F=(1+\Delta)/\Delta^5$.
+For $(1,2,5)$ the inclusive weak cutoff for $(1,2)$ equals
+$F_{n+1}(3)$ since their increments are
+$\ell_n^{-2}F_{n+1}(1)=\ell_n^{-3}P_3(y_n)$.
+Finite convolution as in Lemma~\ref{vis:local} gives
+$F_N(1,2,5)=F_N(3,5)+F_N(1)F_N(2,5)$.
+The product numerator has order at least $2+7>8$, proving the formula.
+\end{proof}
+
+\subsection{Unequal residual depths}\label{ch:primitive-comparisons}\label{ch:unequal-prefix}
+\begin{theorem}\label{primitive-comparisons-th:main}\label{unequal-prefix-th:main}
+If \(S,T\) have different depths and every proper suffix of \(S\)
+is Eulerian, then \(\Z(U,S)\ne\Z(U,T)\) for every common prefix \(U\).
+\end{theorem}
+
+Singletons were settled above. Suppose both residual depths are at least two
+and equality holds. The two proper tails are Eulerian and their
+terminal entries belong to the same \([N,2N)\). Write \(V_s,V_\ell\)
+for the shorter and longer residual valuations. Necessarily
+\(V_s\ge V_\ell\), with equality precisely when \(U\) is empty.
+
+\begin{lemma}\label{unequal-prefix-l:chart}
+Suppose \(U\ne\varnothing\). If the levels
+\(L_1(W)=\sum_{i<r}D_{w_i}\) differ, the word with smaller level
+has depth at least three and its penultimate entry \(b\) satisfies
+\(2K_{b,1}\ge w\).
+\end{lemma}
+\begin{proof}
+Proposition~\ref{third:stairs} gives these forcing levels. Each
+residual valuation exceeds its level except for a double, where
+they agree. Since \(V_s>V_\ell\), both valuations exceed the smaller
+level, which cannot be attained by a double. The winning Eulerian
+tail has initial order \(K_{b,1}\), and the head factor has order
+zero. Apply Lemma~\ref{nov24-prefix-chart:thm:criterion}.
+\end{proof}
+
+Suppose first the shorter word is a
+double \((A,C)\) and the longer has head \(a\). Its tail weighs at
+most \(2N\), so \(A\le a+N\). If its depth is at least four, its head
+contributes more than \(2a\) and its tail at least \(2N\), exceeding
+\(2A\ge D_A=V_s\). For a triple \((a,b,c)\), put
+\(\beta=D_b\in\{N,2N\}\), \(P=\lb(D_a)\) and \(\eta=\lb(A)\).
+Then
+\[
+             2D_a+P+\beta\le D_A=A+\eta\le2(a+N).
+\]
+This gives \(P<N\), \(\eta>a\), and \(D_A>N\), hence \(A\ge N\).
+If \(\eta<N\), then \(\eta\mid A-N\) and \(0\le A-N\le a<\eta\),
+an impossibility since \(\lb(N)=N\). Thus \(\eta\ge N\) and
+\(A\le a+N<2\eta\) gives \(A=\eta\). Also \(\beta=N\), since
+\(2D_a+P+2N>2A\). Equality of valuations is impossible because
+\(2D_a+P+N\) has lowbit \(P<N\) whereas \(D_A=2A\) is divisible by
+\(2N\). For a nonempty prefix the triple has smaller level, since
+\(D_a+N<V_\ell<V_s=L_1(A,C)\). Its penultimate multiplicity is
+\(N\), so the lemma gives \(w\le2N\). Now \(A=C=N\), making the
+double Eulerian and consequently the triple Eulerian as well.
+Its valuation exceeds \(2N=V_s\) by the Eulerian table.
+
+\paragraph{Two proper tails of depths \(2\le d<e\).}
+Put \(t=w-2N\), \(B=K_d=N/2^{d-2}\), \(K=K_e\). The respective
+heads are \(a=t+h\), \(A=t+\delta\), where \(h,\delta\) are the
+deficits in the Eulerian table.
+
+First dispose of a long type B tail, for which \(A=t>0\). For short
+type B as well, both the head and tail contributions increase. For
+short type A, use the elementary orbit bound, valid for dyadic \(h>0\),
+\[
+                       F^{j+1}(x)\ge F^j(x+h)-h\qquad(j\ge0).
+\]
+Until the orbit from \(x\) first reaches a multiple \(X\) of \(h\),
+the two orbits differ by \(h\). Writing \(L=\lb(X)\), the second then
+runs through \(X+h,X+2h,\ldots,X+L=F(X)\), and the first orbit
+shifted one step ahead dominates thereafter. Consequently
+\(\nu_{d+1}(t)\ge F(t)+\nu_d(t+h)-dh\), also for \(h=0\).
+The tail gain is at least \(4N-B>dh\), since \(dh\le dB/2\le N\).
+Hence \(V_\ell>V_s\).
+
+The longer tail henceforth has type A. If \(t\le0\), both tails
+have type A, since both heads are positive. Unless \(t=0,h=B/2\),
+we have \(a<B/2\). Then \(\nu_d(a)\le (2^d-1)B/2=2N-B/2\),
+already the gain in tail valuation from depth \(d\) to \(d+1\).
+The longer head contributes positively. In the exception the
+shorter word is the Eulerian \((B/2,B/2,B,2B,\ldots,N)\), so the
+longer is also Eulerian. The full Eulerian valuation intervals
+\((2N(r-2),2N(r-1)]\) at depths \(r\ge3\) are disjoint and increasing.
+
+Assume $t>0$ and write $v=2N$. A short type B tail is $I$ of
+Lemma~\ref{binary:zero-coeff}. If the longer tail has zero deficit,
+its head is also $t$ and both its head and tail contributions increase.
+At positive deficit $\delta$, the longer tail is canonical since its
+depth is at least three. The normalized coefficients $\theta^v c_E$
+first differ from one at $v-B$ on the short side and $v-\delta$ on
+the long side, with $\delta\le K/2<B$. Yet
+Lemma~\ref{short:nested-canonical} requires agreement to order at
+least $\min(\nu_1(t)+v,\nu_1(t+\delta)+v-K)>v-B$, since $v<w$.
+This excludes short type B for every prefix.
+
+Both tails now have type A. Their sums of $H$ differ by $B-K$,
+with lowbit $K$. Lemma~\ref{depth-three-lem:terminal} gives $t\le K$.
+If $e\ge d+2$, then $a\le K+B/2<B$ and
+$V_s\le(2^d-1)B+2N(d-2)+B=2Nd$, below the longer tail valuation.
+
+\paragraph{Adjacent depths.}
+Now \(e=d+1\), \(K=B/2\), \(0<t\le B/2\), \(a\le B\) and
+\(A\le3B/4\). The gain in tail valuation is \(L=(2^d-1)B/2\).
+If \(D_a<B\), then \(F(D_a)\le B\) and
+\(D_a\le B/2+2t\). Indeed for \(B/2<a<B\) we have
+\(D_a=B/2+F(a-B/2)\le B/2+2t\), and \(a<B/2\) gives \(D_a\le B/2\).
+Thus \(\nu_d(a)\le D_a+(2^{d-1}-1)B\le L+2t
+<L+\nu_{d+1}(A)\).
+
+It remains that \(D_a=B\) or \(2B\), while \(D_A\le B\).
+For empty \(U\), the valuation equality
+\(\nu_d(a)-\nu_{d+1}(A)=L\) implies
+\(\lb(D_A)=B/2\) by \eqref{primitive-comparisons-eq:low},
+so \(D_A=B/2\). The choice \(D_a=2B\) would give \(a=B\),
+\(t=B/2\), and \(A\ge B/2\), impossible. For nonempty \(U\), both
+penultimate multiplicities equal \(N\), so \(w>2N\) forces equal
+levels. Their equality gives \(D_a-D_A=B/2\), again forcing
+\(D_a=B,D_A=B/2\). But now \(\nu_{d+1}(A)=(2^{d+1}-1)B/2>
+(2^d-1)B=\nu_d(a)\), and the longer tail also has larger valuation.
+
+\section{Visibility of binary indices}\label{sec:binary-visibility}
+\subsection{Localization of a zero class}\label{ch:visibility}
+
+
+Let \(A=\F_2[t]\), \(K=\F_2(t)\), and normalize \(\val(t)=-1\).
+Write \(Z\) for the graded algebra of Thakur multizeta values over
+\(K\), and \(H=Z/(\Z(1))\). A bar denotes the image in \(H\).
+A positive word is Eulerian when its value belongs to
+\(K\widetilde\pi^{\wt(W)}\). We call \(T\) primitive
+when all its proper nonempty suffixes are Eulerian. Each non-Eulerian
+word ends in a unique shortest non-Eulerian suffix, which is primitive.
+Its depth is at least two since every binary singleton is Eulerian.
+
+\begin{theorem}\label{visibility-t:main}
+Let \(T\) be a non-Eulerian primitive word. If \(\ov{\Z(P,T)}=0\)
+for some prefix \(P\), then \(T\) is a double of the form
+\[
+       T=(N-h,N+d),\qquad 0<d<h\le N/2,
+\]
+where \(N\) and \(h\) are powers of two. Furthermore, among the
+terminal segments of this particular \(P\), the shortest \(P_0\)
+with \(\ov{\Z(P_0,T)}=0\) satisfies \(\wt(P_0)\le h-d\).
+Consequently, if \(T\) has depth at least three, then
+\(\ov{\Z(P,T)}\ne0\) for every prefix, including the empty one.
+\end{theorem}
+
+Let $P$ be the shortest vanishing extension, $v=\wt P$, $m=\wt T$,
+and let $a,c$ be the first and last entries of $T$ of depth $r\ge2$.
+Write $N\le c<2N$ with $N$ dyadic. The prefix is nonempty by
+Lemma~\ref{vis:local}. Applying the same two endpoint bounds with this $P$
+(Theorem~\ref{round:bound} and Corollary~\ref{all-depth-eulerian-lem:power}) gives
+\begin{align}
+ v+m&\le 2N,\label{visibility-e:size}\\
+ c+1&\le 2^{r-1}K_{a,r-1}.\label{visibility-e:crit}
+\end{align}
+The induction identifying the Eulerian list in Section~\ref{ch:all-depth-eulerian}
+proves the following implication for \emph{every} primitive word
+of depth \(r\ge3\): if \(m\le2N\) and \eqref{visibility-e:crit} holds,
+then the word belongs to the explicit Eulerian list. Indeed those
+two restrictions and the already classified proper tail are exactly
+the inputs of that induction. In depth three it treats both exceptional
+tails at deficit \(N/4\); subsequent depths use the same binary
+digit test. Applying it to \(T\) using \eqref{visibility-e:size}
+contradicts non-Eulerianity.
+
+For a double \(T=(a,c)\), \eqref{visibility-e:size} with \(v>0\) gives
+\(a<N\). Put \(h=\lb(a)\), so \(a+h\le N\). The second-chart
+formula is \(K_{a,1}=hH((a+h)/(2h))\). If \(a+h<N\), then
+\(K_{a,1}\le N/2\), contradicting \eqref{visibility-e:crit}.
+Hence \(a=N-h\), \(h\le N/2\). Since
+\((N-h,N)\) is Eulerian by the double classification Section~\ref{ch:classification},
+we have \(c=N+d\) with \(d>0\). Now \eqref{visibility-e:size} says
+\(v+d\le h\), proving Theorem~\ref{visibility-t:main}.
+
+\subsection{The shortest obstruction and its weak cutoffs}\label{ch:weak-prefix}
+Choose a non-Eulerian zero-class word of least weight and, among these,
+least depth. By Theorem~\ref{visibility-t:main} it is \((P,b,c)\), where
+\[
+ b=N-h,\quad c=N+e,\quad 0<e<h\le N/2,\quad
+ 0<v=\wt(P)\le h-e .
+\]
+The cut after any nonempty forward prefix of \(P\) pairs its class
+with the nonzero class of the shorter extension of \((b,c)\).
+Thus every such prefix has zero class and, by minimality, is Eulerian.
+The weak sums
+\[
+ W_d(P)=\sum_{0\le n_1\le\cdots\le n_k\le d}\prod_i S_{n_i}(p_i),\qquad
+ J(P)=\sum_{d\ge0}S_d(b)F_d(c)W_d(P)
+\]
+have the following properties by convolution inversion and
+Lemma~\ref{vis:local}. The weak value of every forward prefix is
+Eulerian, \(J(P)\) is Eulerian, and
+\[
+ W_d(P)=\ell_d^{-v}H_P(y_d),\qquad H_P(y)=f(y^2),\qquad
+ f(y^2)+(\theta+y)^v f(y)=P_{p_k}(y)H_{P_{<k}}(y).
+\]
+Here \(H_\varnothing=1,\ y_d=\theta^{2^d}\) and \(F_d(c)=\sum_{j<d}S_j(c)\).
+Any polynomial solving this recurrence gives the stated cutoffs by
+telescoping, since the term \((\theta+y)^v f(y)\) vanishes at \(y=\theta\).
+Conversely, for a candidate prefix with Eulerian weak values on its
+forward prefixes, \(\overline{J(P)}=\overline{\Z(P,b,c)}\):
+the other terms in convolution inversion have positive-weight
+Eulerian factors. Its terminal pair makes the full word non-Eulerian
+by the suffix theorem. Hence a shorter equal-weight prefix with the
+same weak cutoffs and the stated Eulerian subwords contradicts minimality.
+All replacements below have Eulerian contiguous subwords by the list
+and the suffix theorem.
+
+A common factor of two in all entries also contradicts minimality.
+The weak sums and \(J\) are then squares. Dividing by the singleton
+of the same weight, Eulerianity descends through Frobenius since
+\(K\cap\mathbb F_2((\theta^{-2}))=K^2\), by differentiation
+in \(K\). The terminal pair remains non-Eulerian after division.
+The same argument applies after any of the cutoff replacements.
+
+\subsubsection{Exact simplifications on the Eulerian list}
+For \(s=2^j-1\), Lemma~\ref{can:interp} gives \(P_s(y)=\prod_{i=1}^{j-1}(\theta+y^{2^i})/[i]\). Inserting \(f(y)=\prod_{i=0}^{j-1}(\theta+y^{2^i})/\prod_{i=1}^j[i]\) into the displayed difference equation gives \(P_s\): after removing the common factor \(P_s/[j]\), the remaining sum is \((\theta+y^{2^j})+(\theta^{2^j}+y^{2^j})=[j]\). Hence
+\[
+ H_{2^j-1}=P_{2^{j+1}-1}.
+\]
+All these identities permit entrywise Frobenius powers. For dyadic \(A,h\) with \(0<h<A\) we have \(H_{A-h}=P_{2A-h}\) and \(P_A=1\). Consequently
+\[
+ W_d(A-h,A,2A,\ldots,M)=W_d(2M-h)
+\]
+for every degree \(d\) and every dyadic final entry \(M\) in this progression. At each step the increments on appending the current power \(s\) have numerator \(P_sH_{s-h}=P_{2s-h}\), precisely the increments for the singleton \(2s-h\). This eliminates the entire positive-deficit canonical family of length at least two from a least-depth obstruction.
+
+For the diagonal initial pair and its continuations write
+\[
+ P=(A,A,2A,\ldots,M),\qquad v=2M,\qquad A\ {\rm dyadic}.
+\]
+Every inclusive weak polynomial here has the form
+\begin{equation}\label{weak-prefix-eq:aff}
+ H_P(y)=a y^{2v}+(1+\theta)^{-(2v-A)}
+       =\lambda H_v(y)+\mu,\qquad \lambda+\mu=1.
+\end{equation}
+For the initial singleton \(A\), \(H_A(y)=(\theta^A+y^{2A})/[1]^A\). If the previous weight is \(s\) and its polynomial is \(a_0 y^{2s}+b_0\), append \(s\) and use \(P_s=1\). A solution \(f=a_1y^{2s}+b_1\) to the difference equation at weight \(2s\) is determined by
+\[
+ (1+\theta^{2s})b_1=b_0,\qquad \theta^{2s}a_1+b_1=a_0.
+\]
+Starting from the constant \((1+\theta)^{-A}\) gives the claimed constant term. All inclusive cutoffs at degree zero equal one, so \(H_P(\theta)=1\), proving the affine description. For a nonsingleton \(P\), its coefficients satisfy
+\begin{equation}\label{weak-prefix-eq:ord}
+ \ord_{\theta=0}\lambda=\ord_{\theta=0}\mu=A-v<0.
+\end{equation}
+In fact \(\lambda=(1+(1+\theta)^{-(2v-A)})/(1+(1+\theta)^{-v})\); the numerator has order \(A=\lb(2v-A)\) and the denominator order \(v\).
+
+Two exceptions also simplify exactly. The prefixes \((a,3a)\) and \((2a,2a)\) have identical inclusive weak cutoffs for dyadic \(a\), since their common increment polynomial is \(P_{3a}H_a=P_3^{2a}=H_{2a}=P_{2a}H_{2a}\). Appending the same continuation preserves equality. The \(a,3a,4a,8a,\ldots\) family therefore reduces to \eqref{weak-prefix-eq:aff} with effective \(A=2a\). The length-three exception \((a,2a,5a)\) has the same weak cutoffs as \((3a,5a)\) by the positive-deficit identity at its first pair.
+
+After these replacements, the remaining prefixes are singletons,
+the affine families \eqref{weak-prefix-eq:aff}, and the two double families
+\((t,3t-d)\), \(d<t\) dyadic with \(t\) dyadic, and \((3D,5D)\)
+with \(D\) dyadic. This exhausts the list in
+Sections~\ref{ch:classification} and~\ref{ch:all-depth-eulerian}.
+
+\begin{lemma}[Even excess for an affine prefix]\label{binary:affine-even}
+In a least obstruction with even excess $e$, the prefix cannot
+have the affine form \eqref{weak-prefix-eq:aff}.
+\end{lemma}
+\begin{proof}
+If the effective $A$ is even then the representative and the
+terminal pair descend by Frobenius. If $A=1$, the exponents $v,b,c$
+are even. With $Y=\sum_n S_n(v)S_n(b)F_n(c)$ the affine formula gives
+$J(P)=\lambda J((v))+(1+\lambda)Y$ and $\ord_0\lambda=1-v$ is odd.
+Write $w=v+b+c$. Both $J((v))/\Z(w)$ and $Y/\Z(w)$ belong to the Laurent squares.
+The coefficients $\lambda,1+\lambda$ are independent over $K^2$
+because $\lambda\notin K^2$. In the basis $1,\theta$ over the squares,
+the two rational components of $J(P)/\Z(w)$ therefore determine
+both normalized sums over $K^2$. Halving the entries now gives
+an Eulerian mixed sum for a singleton prefix, whose terminal pair is
+still non-Eulerian. The converse for $J$ yields a smaller obstruction.
+\end{proof}
+
+\begin{lemma}\label{vis:exceptional-derivative}
+A least obstruction of even excess has no prefix of the form $(3D,5D)$.
+\end{lemma}
+\begin{proof}
+For $D>1$ all entries descend by Frobenius. For $D=1$ set
+$t=\theta$, $z=y^4$ and $B=t^6+t^5+t^4+t^3+t^2$. The
+increment polynomial is
+\[
+ P_5H_3=\kappa(t^2+z)(B+z)(t+z),\qquad \kappa\in K^\times.
+\]
+Indeed, with $u=y^2$, $H_3=P_7$ is proportional to
+$(t+u)(t+u^2)$; the reciprocal interpolation formula gives
+$P_5=1+g_1+g_1^2+g_2=(t+u)(B+u^2)/([2][1]^2)$.
+Differentiate in $t$ with $y$ fixed. Since
+$B'+1=t^4+t^2+1$ and $tB'+B=t^2(B'+1)$, we obtain
+\[
+ \partial_t(P_5H_3/\kappa)
+ =(B'+1)(t^2+z)^2=\lambda P_4H_4,\qquad
+ \lambda=(B'+1)[1]^4\ne0 .
+\]
+Differentiation commutes with $\mathcal D_8$, so telescoping the
+weak recurrence gives $\partial_t(H_{(3,5)}/\kappa)=\lambda H_{(4,4)}$.
+For $w=b+c+8$, all factors
+$S_d(b)F_d(c)\ell_d^{-8}/\Z(w)$ are Laurent squares.
+As $H_{(3,5)}\in K[y^2]$, coefficient differentiation also commutes
+with evaluation at $y_d$, including $d=0$. Thus differentiation of
+the rational $J((3,5))/(\kappa\Z(w))$ gives
+$\lambda J((4,4))/\Z(w)\in K$. All entries of this new extension
+are even, and Frobenius descent gives a smaller obstruction.
+Here $(4)$ and $(4,4)$ have Eulerian weak values by the diagonal
+cutoff formula, so the converse for $J$ applies.
+\end{proof}
+
+\subsection{A degree-prime restriction for odd excess}\label{ch:residue-reduction}
+Let \(N=2^n,\ \delta=h-e-v\ge0\), and suppose \(e\) is odd.
+For \(N\le4\) the only eligible terminal pair is the Eulerian \((2,5)\).
+Take \(n\ge3\). Unless \(\delta=2\), at every degree-\(n\) prime
+\(\alpha\) there is a polynomial \(s\) over \(\F_N\) such that
+\begin{equation}\label{vis:odd-residue}
+ s(y^2)+(y+\alpha)^{N+1-\delta}s(y)=P_{N-h}G_{e+1}H_P=:F_0(y),
+ \qquad \deg s\le N+1-\delta,\quad \deg F_0\le N+2-2\delta .
+\end{equation}
+Here all factors are evaluated at \(\theta=\alpha\). Indeed the prefix
+polynomials are regular there: a highest pole coefficient for a prefix
+of weight \(0<j\le v<N-1\) would satisfy
+\(g(y^2)=(y+\alpha)^j g(y)\). Its multiplicities at
+\(\alpha^{2^i}\) obey \(2m_{i+1}=m_i+j{\bf1}_{i=0}\) cyclically,
+forcing \((N-1)m_0=j\). Induction applies since the prefix
+power-sum polynomials of weights at most \(v\) are regular.
+The mixed cutoff has weight \(2N-\delta\), which is not divisible
+by \(N-1\) if \(\delta\ne2\). Thus its pole order is at most that
+of its forcing, by the same kernel calculation. The latter has a simple
+pole with residue proportional to \(E F_0\), where
+\(E=\prod_{i=1}^n(\alpha+y^{2^i})\): in the singleton generating series
+only \(g_n\) of Lemma~\ref{lift:interpolation} has a pole, of residue proportional to \(E\), and as
+\(2(N-1)>N+e\) its coefficient is \(G_{(e+1)/2}^2=G_{e+1}\).
+The factors are nonzero since \(P_{N-h}(\alpha)=H_P(\alpha)=1\)
+and \(G_{e+1}(\alpha^2)=(\alpha^2+\alpha)^{e+1}\).
+In the residue equation evaluations at the successive orbit points
+force multiplicities \(N/2,N/4,\ldots,1\), starting at \(\alpha^2\).
+Indeed the forcing contains \(E\) and the initial multiplier has order
+\(2N-\delta>N\) at \(\alpha\). The residue is consequently divisible by
+\(B=\prod_{i=0}^{n-1}(\alpha+y^{2^i})\). Writing it as \(Bs\) up to
+scalar and using \(B(y^2)=E,\ B/E=(y+\alpha)^{1-N}\) gives
+\eqref{vis:odd-residue}. The forcing degree bound follows by adding
+\(N-2h,2(e+1),2v\).
+
+\begin{lemma}\label{vis:strict-two}
+If \(e\) is odd and the bound is strict, then \(\delta=2\).
+\end{lemma}
+\begin{proof}
+Suppose \(\delta\ne2\) and put \(d=\delta-1\ge0,\ k=N-d\).
+The nonzero forcing in \eqref{vis:odd-residue} has degree at most
+\(2k-N\). If \(d>0\), this is less than \(k\), forcing \(\deg s=k\).
+When \(d=0\), a solution of degree less than \(k\) must be constant;
+then its forcing is nonzero at \(\alpha\), whereas \(G_{e+1}(\alpha)=0\).
+Thus we may normalize \(s\) to be monic, allowing scalar rescaling
+of \(F_0\). Its reversal satisfies
+\[
+ s^*(z)\equiv U_\alpha(z)^d \pmod{z^N},\qquad
+ U_X(z)=\prod_{i\ge0}(1+Xz^{2^i}).
+\]
+In fact \(s^*(z^2)+(1+\alpha z)^k s^*(z)\equiv0\bmod z^N\);
+iterate, noting \(-k\equiv d\bmod N\).
+
+If \(d\) has more than one binary digit, let \(\ell=\lb(d)\) and
+\(j=N-\ell>k\). Then \([z^j]U_X(z)^d\) must vanish at all
+degree-\(n\) elements. This polynomial is nonzero: write the product
+as \(\prod_{a\text{ a digit unit of }d}\prod_{i\ge0}(1+X^a z^{a2^i})\).
+Every representation of $j$ needs at least $\pop(j)$ terms,
+each of $X$-degree at least $\ell$. Equality in both estimates
+uses precisely the binary digits of $j$ in the row $a=\ell$,
+so this coefficient has a unique term of least $X$-degree.
+The factors at \(i=0\) use total degree at most \(d\), and at \(i>0\)
+each \(X\)-degree is at most half its \(z\)-degree. Thus the polynomial
+has degree at most \((j+d)/2<3N/4\). For \(n=3,4,5,6\) the counts of
+exact-degree elements are \(6,12,30,54\), respectively. For \(n\ge7\)
+fewer than \(N/4\) elements have smaller degree, by summing
+\(2^i\) for \(1\le i\le\lfloor n/2\rfloor\). This is impossible.
+
+For dyadic \(d>1\), reversal determines \(s\) as
+\(\prod_{i<\log_2(N/d),\,i\ge0}(y^{d2^i}+\alpha^d)\).
+Its forcing is \((\alpha^d+\alpha)s(y)/(y+\alpha)^d\), nonzero at
+\(y=\alpha\), since \(\alpha\) has degree \(n\). This again contradicts
+\(G_{e+1}(\alpha)=0\). For \(d=0\), reversal gives \(s=y^N+s_0\).
+Its forcing has only constant and \(y^N\) terms and hence its root at
+\(\alpha\) has order \(N\). Yet \(P_{N-h}(\alpha)=H_P(\alpha)=1\)
+and \(\deg G_{e+1}=2(e+1)<N\) since \(e+v<h\le N/2\).
+The only case left is \(d=1\), as claimed.
+\end{proof}
+
+\begin{lemma}\label{vis:odd-strict-impossible}
+A shortest extension with odd excess cannot satisfy the strict bound
+$v<h-e$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{vis:strict-two} only $\delta=2$ remains.
+The residue equation \eqref{vis:odd-residue} holds also for
+$\delta=2$. Indeed, now $w=2(N-1)$ and $v=h-e-2$ is odd.
+Put $B_\theta=\prod_{i=0}^{n-1}(\theta+y^{2^i})$ and
+$W_\theta=B_\theta/(\theta+y)$. Write the solution of $\mathcal D_wg_J=P_bG_cH_P$ as
+$g_J=A B_\theta^2+r$ with $A\in K$ and $\deg_y r<w$. Direct multiplication gives
+$\mathcal D_w B_\theta^2=[n]^2 W_\theta^2$.
+At $\theta=\alpha$ both $r$ and $[n]^2 A$ have at most a simple
+pole. Otherwise their highest pole coefficients would satisfy
+$\mathcal D_w r_0=\gamma W^2$, where $W=W_\alpha$:
+a nonzero $r_0$ has left-hand degree at least $w$, whereas
+$\deg W^2=w-2$. Taking residues and rescaling gives
+\[
+ \mathcal D_w r_1=E F_0+\beta W^2 .
+\]
+Write $B=B_\alpha$ and $u=r_1/B^2$. Since
+$B(y^2)=E=(y+\alpha)^{N-1}B$ and $E/W=y^N+\alpha$, division
+by $E^2$ yields
+\[
+ u(y^2)+u(y)=F_0/E+\beta(y+\alpha)^{-2N}.
+\]
+The forcing in the weak recurrence lies in $\F_N[y^2]$. Since $v$
+is odd this implies $H_P(y)=(y^2+\alpha)H_0(y^4)$.
+The polynomials $P_{N-h},G_{e+1}$ and $E/(y^2+\alpha)$
+all belong to $\F_N[y^4]$, giving $F_0/E\in\F_N(y^4)$.
+
+For $t_j^{\,2^j}=\alpha^2$, let $L(R)$ sum the coefficients of
+$(y-t_j)^{-2^j}$ in the Laurent expansions of $R$ for $j\ge0$.
+The sum is finite and $L(u(y^2))=L(u(y))$ by shifting $j$.
+For $F_0/E$ the terms $j=0,1$ vanish because it is a rational
+function of $y^4$. For $2\le j\le n$ its pole order at $t_j$ is
+at most $2^{j-1}$, the multiplicity in $E$. For $j>n$ all poles
+have order at most $N$. Thus $L(F_0/E)=0$, whereas
+$L((y+\alpha)^{-2N})=1$ by the term $j=n+1$. This gives
+$\beta=0$. The same orbit divisibility as above now gives
+\eqref{vis:odd-residue} for $\delta=2$. Here $k=N-1$ and
+$\deg F_0\le N-2$. The monic reversal forces
+$s=\prod_{i=0}^{n-1}(y^{2^i}+\alpha)=B$, whose forcing is zero,
+contradicting $F_0\ne0$.
+\end{proof}
+
+\subsection{Two coefficients at the degree-one prime}\label{ch:depth-four-cuts}
+\subsubsection*{Exclusion of the strict bound}\label{ch:nonsaturated-singleton}
+For $\delta=h-e-v>0$, Lemma~\ref{vis:odd-strict-impossible} handles odd
+$e$. For even $e$, Lemmas~\ref{binary:affine-even} and
+\ref{vis:exceptional-derivative} exclude the affine and $(3D,5D)$
+families. Even singletons and $(t,3t-d)$ with $d>1$ descend by Frobenius.
+It remains to exclude an odd singleton $P=(q)$ or the double
+$P=(t,q)$ with $q=3t-1$, $t\ge2$ dyadic. Here $q$ denotes the last
+entry, the field being $\F_2$. Put $L=\lb(q+1)$, $m=b+c$, $w=m+v=2N-\delta$.
+Since $q+1\le e+v<h\le N/2$, one has $L\le N/4$.
+
+\begin{lemma}\label{vis:binary-finite}
+For the remaining prefix shapes in this strict-bound case, the mixed sum $J(P)$ of a shortest obstruction cannot be Eulerian.
+\end{lemma}
+\begin{proof}
+Write $x=\theta$ at zero and let $^*$ denote evaluation at $x^{-1}$.
+Put $T_i(a)=x^{ia}S_i(a)$ and $L_i=x^{iv}W_i(P)$.
+Reversal of the $i$ binary coefficients of polynomials of degree $<i$
+permutes their nonzero vectors, giving
+$x^{(i-1)a}F_i(a)=F_i^*(a)$ for $i\ge1$.
+Consequently $T_i(a)=F_{i+1}^*(a)+x^aF_i^*(a)$ also for $i=0$.
+For $A_i=T_i(b)F_i^*(c)L_i$, the mixed cutoff through $i<D$ equals
+$x^c\sum_{i<D} x^{-iw}A_i$. If $J(P)$ is Eulerian, this cutoff is
+$\ell_D^{-w}G_J(y_D)$ by telescoping its weak cutoff equation.
+Each of $x^{Dw}\ell_D^{-w}G_J(y_D)$ and $L_D$ agrees with its limit
+up to order $2^D-O(1)$, by the polynomial interpolators and the
+product for $\ell_D/x^D$. The same holds for $A_D$ by singleton
+interpolation and reversal. With $\Delta A_i=A_i-A_{i-1}$, $A_{-1}=0$,
+summation by parts therefore gives the convergent identity
+\[
+                   \sum_{i\ge0}x^{-iw}\Delta A_i=0 .
+\]
+Indeed its partial sum equals $(1-x^{-w})\sum_{i<D}x^{-iw}A_i+
+x^{-Dw}A_{D-1}$. It is a constant times $x^{-Dw}$ plus an error
+tending to zero; convergence forces that constant to vanish.
+
+Since $A_0=0$, take $i\ge1$. The product rule splits $\Delta A_i$
+into
+\[
+ (\Delta T_i(b))F_{i-1}^*(c)L_{i-1}
+ +T_i(b)S_{i-1}^*(c)L_{i-1}
+ +T_i(b)F_i^*(c)\Delta L_i .
+\]
+All undifferenced factors here are $1\bmod x^L$ when nonzero.
+Indeed $b,c\ge N/2$, $\nu_1(q)=q+1\ge L$, and for the double
+$L=t$, $L_0=1$ and $L_i=x^vL_{i-1}+T_i(q)F_{i+1}^*(t)$.
+For the singleton $L_i=F_{i+1}^*(q)$.
+
+The middle group has minimum
+$E_c=\min_{k\ge0}(\nu_k(c)-(k+1)w)$, at $k=i-1$.
+The first group starts at $i=2$; since
+$\Delta T_i(b)=S_i^*(b)+x^bS_{i-1}^*(b)$ and
+$\nu_j(b)=N(2^j-1)$, its minimum is $N+b-2w$.
+Write $u_j$ for the increasing missing units of $c-1$, and
+$M=\sum_{j\ge1}(b+v-\sum_{\ell\le j}u_\ell)_+$.
+The binary cost formula gives $E_c=-w-M$.
+The missing units below $N/2$ sum to $N/2-e$, so the gap
+$N+b-2w-E_c=M-e-v$ is at least $N/2-h$.
+If $h=N/2$, there are at least two such units, since otherwise
+$h-e$ is dyadic and the terminal pair is Eulerian by the binary list.
+The preceding term in $M$ then adds more than $e+v$. Thus the
+first group lies at least $L$ above $E_c$ in all cases.
+
+Through $L$ places above its own minimum the last group equals
+$x^{q-v}\sum_{k\ge1}x^{-kw}S_k^*(q)$. This is immediate for the
+singleton. For the double put $Q_i=T_i(q)F_{i+1}^*(t)$.
+Backward iteration gives
+$\Delta L_i=\sum_{j>i}x^{-(j-i)v}\Delta Q_j$, since
+$\Delta L_j$ decays superlinearly. In $\sum_i x^{-iw}\Delta L_i$,
+decreasing $i$ from $j-1$ costs $m>L$; the unit factors do not
+alter this estimate. Now
+$\Delta Q_j=(S_j^*(q)+x^qS_{j-1}^*(q))F_j^*(t)+T_j(q)S_j^*(t)$.
+The term $k=j-1$ yields the asserted sum. For $k=j$, the first
+alternative costs $w-q>L$ more, and the last costs $m$, since
+$\nu_k(t)=\nu_k(q)-t$ for $k\ge1$. Indeed the missing lists for
+$t,q$ start $t,2t,4t,\ldots$ and $1,t,4t,\ldots$, respectively.
+Omitting $k=1$ in these higher alternatives cannot lower their bounds.
+
+Let $r,s$ count the missing units of $c-1,q-1$ below $N/2,N$,
+respectively. The two surviving groups have unique minima at $r,s$:
+their consecutive partial sums of missing units
+$N/2-e,N-e$ and $N-q,2N-q$ bracket $w-c$ and $w-q$,
+respectively. Thus both minima must have the same order.
+The predecessors cost at least $L$ (their gaps are
+$N/2-h+e+v$ and $w-N$), each first successor costs $\delta$,
+and subsequent gaps exceed $N$.
+For either list, writing $U_i(a)=x^{-\nu_i(a)}S_i^*(a)$, one has
+\[
+ U_i(a)\equiv \prod_{j<k\le i}(1+x^{u_k-u_j})\equiv U_{i+1}(a)
+                      \pmod{x^L}\qquad ((i,a)=(r,c),(s,q)).
+\]
+In the binary expansion each of the $i$ slots must receive a missing
+unit. Replacing a selected unit by the next one, or adding another
+unit, costs at least the gap to the next missing unit, at least $N/4$
+here. The next unit in the successor must occupy the cheapest slot
+to this precision. The remaining permutations give the normalized
+Vandermonde product. Cancelling the common unit $1+x^\delta$ gives
+$U_r(c)\equiv U_s(q)\pmod{x^L}$. The left side is even in $x$.
+On the right the first two units are $1,L$, giving a nonzero first
+odd coefficient at $L-1$. This is the contradiction.
+\end{proof}
+The same proof applies to a singleton under the stated terminal and strict-bound hypotheses, since the singleton itself is the shortest vanishing extension by Lemma~\ref{vis:local}. For a singleton without global minimality, simultaneous evenness
+descends by the converse for $J$. For odd excess the shortest
+singleton extension satisfies Lemma~\ref{vis:odd-strict-impossible},
+whose residue argument uses only the weak cutoff and endpoint bounds.
+
+\subsection{The saturated odd case}\label{ch:saturated-residues}
+\begin{theorem}\label{binary:saturated-singleton}
+If \(v=h-e\) is odd, the least obstruction cannot vanish. For a
+singleton prefix the same conclusion holds without minimality.
+\end{theorem}
+\begin{proof}
+Take $\alpha$ of exact degree $n$ as in Section~\ref{ch:residue-reduction}.
+Set \(a=\alpha,\ b_0=\alpha^2,\ c_0=\alpha^4,\ m=N/4\).
+Define the polynomial
+\[
+ F(y^4)=P_{N-h}(y)G_{e+1}(y)\frac{H_P(y)}{y^2+a}
+ \qquad(\theta=\alpha)
+\]
+at this specialization. The following descent gives its equation.
+
+The weight \(v=h-e\) is odd, so the weak cutoff recurrence gives
+\(H_P=f(y^2)=(y^2+\theta)H_0(y^4)\): its forcing has only even powers.
+Apply \eqref{vis:odd-residue} at \(\delta=0\) to obtain
+\(s(y^2)+(y+a)^{N+1}s(y)=P_{N-h}G_{e+1}H_P\), \(\deg s\le N+1\).
+The even forcing gives \(s(y)=(y+a)u(y^2)\). At \(y^2=a\) its
+right side vanishes, hence \(u(a)=0\). Put \(u(Y)=(Y+a)t(Y)\).
+After division by \(Y+a\), the forcing lies in \(\F_N[Y^2]\):
+\(G_{e+1}\) is an even Frobenius power of a polynomial in \(y^2\),
+\(H_P/(y^2+a)\in\F_N[y^4]\), and \(P_{N-h}\) is proportional to
+\(\prod_{i=1}^{n-\log_2h-1}(a+y^{2^i})^h\) with \(h\ge2\).
+The left side is \((Y^2+a)t(Y^2)+(Y+b_0)^{N/2+1}t(Y)\), so
+\(t(Y)=(Y+b_0)Q(Y^2)\). Thus, with \(z=y^4\),
+\[
+ (z+a)(z+b_0)Q(z^2)+(z+c_0)^{m+1}Q(z)=F(z),\qquad
+ \deg Q\le m-1,\quad \deg F\le m .
+\]
+The latter bound follows from the factor degrees
+\(N-2h,\,2(e+1),\,2(h-e)-2\) in \(y\).
+
+Since \(F\ne0\), the degree bound forces \(\deg Q=m-1\). Normalize
+\(Q\) to be monic, rescaling \(F\). The terms above degree \(m\)
+determine the reversed coefficients of \(Q\) as the first \(m\)
+coefficients of
+\[
+ T(u)=\prod_{j\ge0}\frac{(1+au^{2^j})(1+b_0u^{2^j})}{1+c_0u^{2^j}} .
+\]
+Indeed the reversed high-degree equation is
+\((1+c_0u)T(u)\equiv(1+au)(1+b_0u)T(u^2)\bmod u^m\).
+Write \(Q_k(z)=[u^{k-1}]T(u)/(1+zu)\), so \(Q=Q_m\).
+Since $a=\alpha,b_0=\alpha^2,c_0=\alpha^4$ are distinct,
+evaluation at $z=c_0$ gives $Q(\alpha^8)=0$: on the forcing side
+$y=\alpha$ and $G_{e+1}(\alpha)=0$. The divisor $y^2+a$ does not
+vanish there. Thus it suffices to exhibit one exact-degree $\alpha$
+for which $Q_m(\alpha^8)\ne0$. This condition is independent of
+the shape of the prefix.
+
+With variable $X$ in place of $\alpha$, put $f(X)=Q_m(X^8)$,
+where $m=N/4$. In the following formulas $T$ has parameters
+$X,X^2,X^4$. Writing $U_X(u)=\prod_{j\ge0}(1+Xu^{2^j})$ gives
+\[
+ T(u)=\frac{H(u)}{1+X^4u},\qquad H(u)=\frac{1}{(1+X^2u)U_X(u)}.
+\]
+This follows from $U_{X^2}(u)=(1+X^2u)U_X(u)^2$.
+For $3\le n\le6$ the following certificates give $f(\alpha)\ne0$;
+the middle column is the minimal polynomial of $\alpha$.
+\[
+\begin{array}{c|c|c}
+ n & \text{polynomial} & f(\alpha)\\ \hline
+ 3& X^3+X+1&\alpha\\
+ 4& X^4+X+1&1\\
+ 5& X^5+X^2+1&\alpha^4+\alpha^3+\alpha\\
+ 6& X^6+X+1&\alpha^4+\alpha^2+1
+\end{array}
+\]
+Indeed, modulo the indicated polynomial, form
+$D_0(u)=(1+\alpha^8u)(1+\alpha^4u)(1+\alpha^2u)
+\prod_{2^j<m}(1+\alpha u^{2^j})$.
+Starting with $c_0'=1$ use
+$c_k'=\sum_{i=1}^k [u^i]D_0\,c_{k-i}'$; the last column is $c_{m-1}'$.
+
+For $n\ge7$, put $M=N/4-1$, $x=1/X$, $V_i=1+x^{2^i-1}$ and use
+a star for polynomial reversal. The polynomial $f$ is monic of degree
+$8(m-1)=2N-8$, since $\deg_X[u^j]T\le4j$. Write $H_{<m}$ for
+the truncation of $H$ to degrees below $m$ in $u$.
+A finite geometric sum gives, at $X=1/x$,
+\[
+   (1+x^4)f^*(x)=H_{<m}(x^8)+x^N H_{<m}(x^4).
+\]
+Since $\deg_X[u^j]H\le2j$, both truncations can be dropped modulo
+$x^{3N/2}$. The products for $H$ then give
+\[
+ f^*\equiv V(1+x^N V_2/V_1^2)\pmod{x^{3N/2}},\qquad
+ V=\left(V_1^4V_2^2\prod_{i\ge3}V_i\right)^{-1}.
+\]
+If $f$ vanished at every exact-degree element, let $C$ be the
+reversal of the monic product over the $S$ remaining elements.
+Then $C(0)=1$ and $A=Cf^*/(1+x^{N-1})$ would be a polynomial of
+degree at most $N+S-8$. Put $D=V_1^4V_2^2\prod_{i=3}^{n-3}V_i$,
+so $\deg D=M+8-n$. As $N=4M+4$, modulo $x^{6M+6}$ this gives
+\[
+ A D(1+x^2)\equiv
+ \frac{C\{1+x^2+x^{4M+3}(1+x+x^2+x^4)\}}
+ {(1+x^M)(1+x^{2M+1})(1+x^{4M+3})}.
+\]
+The coefficient of $x^{6M}$ on the right is one. Indeed the reciprocal
+denominator has terms of degrees $jM+b+3c$ with
+$j=i+2b+4c$ and $i,b,c\ge0$. For $j\le6$ the offset $b+3c$ is
+at most four. Including the shifted numerator, all terms with total
+multiple of $M$ below six have offset at most $S+8<M$, since
+$S\le\sum_{j=1}^{\lfloor n/2\rfloor}2^j$ and $n\ge7$.
+The unique contribution of zero offset at $6M$ is $C(0)$.
+But the degree on the left is at most $5M+6+S-n<6M$.
+This contradiction proves the required nonvanishing and the theorem.
+\end{proof}
+In particular no non-Eulerian terminal pair with \(h-e=1\)
+admits a vanishing extension: the shortest one would be a saturated
+singleton of weight one.\label{ch:boundary-one}
+
+\subsection{The saturated even case}
+Now \(v=h-e\) is even. A singleton descends under Frobenius. In
+a positive-deficit family the dyadic deficit divides every entry
+and is even when the weight is even, so these families descend too.
+Lemma~\ref{binary:affine-even} excludes the affine prefixes.
+Lemma~\ref{vis:exceptional-derivative} excludes the remaining
+family $(3D,5D)$.
+
+\subsection{Binary visibility}\label{ch:binary-assembly}
+\begin{theorem}\label{binary:visibility}
+For every nonempty binary index $S$, the class of $\Z(S)$ modulo
+$\Z(1)$ vanishes if and only if $S$ is Eulerian.
+\end{theorem}
+\begin{proof}
+The Euler--Carlitz formula gives one implication. For the converse,
+choose a non-Eulerian counterexample of least weight and then least depth.
+Theorem~\ref{visibility-t:main} gives the terminal double
+$(N-h,N+e)$ and a nonempty prefix $P$ of weight $v\le h-e$.
+
+The strict-bound comparison excludes $v<h-e$. At $v=h-e$,
+Theorem~\ref{binary:saturated-singleton} excludes odd excess and the
+preceding coefficient comparison excludes even excess.
+\end{proof}
+\section{Eulerian indices and visibility over larger fields}\label{sec:larger-classification}\label{ch:eulerian-all-fields}
+
+
+Throughout this section $q=p^f>2$ and $e=q-1$. We first restrict
+the digits of the head, then determine the possible terminal entry.
+\subsection{Terminal shapes}\label{ch:q-power-terminal}
+\begin{lemma}\label{round:packets}
+Let $Q,g$ be $p$-powers and $d\ge1$, with $g=Q/q^{d-1+k_0}$ for $k_0\ge0$.
+Suppose $e\mid a$, $0<a\le g$, and $eQ<c+1\le q^d\nu_d(a)/(q^d-1)$.
+Then $k_0=0$ and $a=g-g/q^k$ for an integer $k\ge1$.
+\end{lemma}
+\begin{proof}
+The exact power-sum valuation formula \cite[Theorem 13(ii)]{Survey}
+gives \(\nu_d(a)\) as \(da\) plus the minimum cost of a list of
+\(d\) positive multiples of \(e\) which add, together with \(a-1\),
+without base-\(p\) carries. We assign the packets respective
+costs \(d,d-1,\ldots,1\). Since \(0<a\le g\) and \(g\) is a
+\(p\)-power, the packets \(eg,eqg,\ldots,eq^{d-1}g\) are admissible
+and give
+\[
+ \nu_d(a)\le gq(q^d-1)/e-d(g-a).
+\]
+If $g\le Q/q^d$, the last bound would give $c+1\le qQ/e<eQ$.
+Thus $g=Q/q^{d-1}$.
+Write \(U\) for any nonempty submultiset of the digit units of
+\(g-a\), and take \(1\le r\le e\) with \(U\equiv rg\bmod e\).
+Form the packets
+\[
+ K_0=U+(e-r)g,\qquad
+ K_i=r q^{i-1}g+(e-r)q^i g\quad(1\le i<d).
+ \tag{6}
+\]
+All are positive multiples of \(e\). They are simultaneously
+carry-free with \(a-1\) because the lower contribution belongs to
+its complement in \(g-1\), and \(r\) and \(e-r\) are complementary
+digit strings in each successive block of \(f\) base-\(p\) digits.
+Relative to the preceding bound the savings in the weighted sum
+are \(rg(q^d-1)/e-dU\). Hence
+\[
+ \nu_d(a)\le g(q-r)(q^d-1)/e+d(a+U-g)
+             \le g(q-r)(q^d-1)/e .
+\]
+If $r\ge2$, this gives $c+1\le qQ(q-2)/e<eQ$. Thus every nonempty
+submultiset of the digits of $g-a$ has residue $g\bmod e$.
+This set of digits is nonempty since $e\mid a$ and $e\nmid g$.
+Two units would have residue $2g$, different from $g\bmod e$.
+Hence $g-a$ consists of one $p$-power unit $u$.
+Since $u\equiv g\bmod e$ and $u<g$, the order $f$ of $p$ modulo $p^f-1$
+gives $u=g/q^k$, $k\ge1$. The order is $f$ since $p^j-1<p^f-1$ for $0<j<f$.
+\end{proof}
+
+\begin{theorem}\label{q-power-terminal:thm:shape}
+Suppose a depth-\(r\) word \(S\), \(r\ge2\), is Eulerian and put
+\(V=0\). Alternatively, suppose \(S\) is non-Eulerian, all its
+proper nonempty suffixes are Eulerian, and it admits a prefix making
+its class zero. In that case put \(V\) equal to the weight of the
+shortest such extension along the given prefix.
+
+Either \(r=2,\ S=(eT,e^2T)\) for a \(p\)-power \(T\), with \(V=0\);
+or there are \(p\)-powers \(Q,B,h\), an integer \(k\ge1\), and an
+integer \(D\ge0\) such that \(Q=q^{r-2}B,\ h=B/q^k\), the word is
+\[
+ S=(B-h,\ eB,\ eqB,\ldots,\ eQ)
+       \quad\text{with its last entry replaced by }e(Q+D),
+       \qquad V+eD\le h .
+ \tag{7}\label{q-power-terminal:eq:allshape}
+\]
+Thus for \(r=2\) the pair is \((Q-h,e(Q+D))\).
+In the non-Eulerian case \(D>0\).
+These are necessary conditions; the case \(D>0\) is not asserted
+to consist of Eulerian words.
+\end{theorem}
+\begin{proof}
+By \cite[Corollary~4.2.3]{CPY} and Lemma~\ref{vis:local},
+all entries are even. Write $a$ for the head, $C_a=\nu_1(a)$, and $c=eC$ for the terminal entry.
+The sharper first-chart bound reads
+\[
+  \wt(S)+V\le q(C-B(C)),\qquad
+ B(C)=\max\{u:0\le u\le C/q,\ u\preceq_p C\},
+ \tag{8}
+\]
+where the order is digitwise in base \(p\).
+Since $L(c)\le qc/e$, in depth two we have $a+V\le c/e$ and $c+1\le qC_a/e$. Let $G$ be the least $p$-power greater than $C=c/e$.
+Put $T=G/q$ and $C=mT+D_0$ with $m=\lfloor C/T\rfloor$.
+Then $q/p\le m<q$ and $0\le D_0<T$. When $T<1$ we have
+$D_0=0$, since $C/T$ is integral. If \(D_0>0\), its largest digit unit \(u\) satisfies
+\(D_0<pu\) and \(u\le T/p\le C/q\); it occurs in \(C\).
+Hence \(qB(C)>D_0\). Equation (8) gives
+\(a+V\le C-qB(C)\le mT\), strictly when \(D_0>0\).
+
+First suppose \(m>q/p\), so that \(m\) is not a \(p\)-power.
+Put \(L=G-a\ge(q-m)T\ge T\).
+At least one digit unit in \(L\) has size \(kT\) with \(k\) a
+\(p\)-power and \(1\le k\le q/p\). If \(L\) has more than one
+unit, put \(U=L-kT>0\). The integer \(U+(k-1)G\) is an admissible
+positive packet, because \(q(kT)=kG\) gives \(U\equiv(1-k)G\bmod e\) and the two
+parts use disjoint digit positions available in \(a-1\)'s complement.
+Thus \(C_a\le a+U+(k-1)G=k eT\). The second bound in
+Theorem~\ref{round:bound} requires \(k>em/q\); since \(m<q\) this
+forces \(k\ge m>q/p\), impossible. Hence \(L=kT\) is a single
+unit, and \(e\mid a\) and \(qa=(q-k)G\) give \(k\equiv1\bmod e\). As
+\(k\le q/p<e\), \(k=1\) and \(a=eT\). The bound
+\(a+V\le mT\), strict for \(D_0>0\), now forces
+\(m=e,D_0=V=0\). This is precisely the exceptional pair
+\((eT,e^2T)\), known to be Eulerian \cite{LRT}.
+
+
+Otherwise $m=q/p$. Set $Q=mT$ and $D=D_0$. We have $a\le Q$,
+$c\ge eQ$, so Theorem~\ref{round:bound} and Lemma~\ref{round:packets}
+with $g=Q,d=1$ give $a=Q-h$, $h=Q/q^k$. Lemma~\ref{can:interp}
+gives $C_a=\nu_1(a)=eQ$, hence $eD+1\le Q$ by the critical bound.
+\(D\le C/q<Q\), and \(B(C)=D\) since \(D\) is the largest
+subcollection of digits of \(C\) below \(Q\).
+Now (8) is the weight bound \(qQ\), giving \(V+eD\le h\).
+This completes depth two.
+
+For \(r\ge3\), the proper depth-\((r-1)\) tail \(E\) is Eulerian.
+If it were the exceptional double, its weight would already equal
+the maximum in (8), ruling out another positive entry. Otherwise
+induction places \(E\) in \eqref{q-power-terminal:eq:allshape}. Its last entry is
+\(e(Q+D)\) with \(B(C)=D\); its weight is \(qQ-g+eD\), where
+\(g=Q/q^{d-1+k_0}\) for \(d=r-1,\ k_0\ge0\).
+
+Apply Theorem~\ref{round:bound} to $S=(a,E)$, using this Eulerian tail $E$.
+The first bound gives $a+V+eD\le g$, and the critical bound gives
+$c+1\le q^d\nu_d(a)/(q^d-1)$. Because $c\ge eQ$,
+Lemma~\ref{round:packets} gives $g=Q/q^{d-1}$ and $a=g-g/q^k$.
+This gives \eqref{q-power-terminal:eq:allshape} with \(B=g\).
+At \(D=0\) these words are the known Eulerian family,
+so a non-Eulerian obstruction has \(D>0\).
+\end{proof}
+
+In particular when $c=eT$ for a $p$-power $T$, the perturbation vanishes:
+in the nondiagonal case $C=Q+D$ with $0\le D<Q$ and $C$ a $p$-power
+forces $D=0$; the diagonal case has $C=eT'$ with $e>1$ prime to $p$.
+Thus exactly the canonical family occurs for this terminal entry, and
+every non-Eulerian word with Eulerian proper suffixes ending there is
+visible after every prefix. The positive evaluations of the canonical
+and diagonal families also follow from \cite{LRT,Chen} and Frobenius.
+\subsection{Two Frobenius nodes and the visibility criterion}\label{ch:two-nodes}\label{sec:larger-vis}
+
+\begin{lemma}[Two-node obstruction]\label{vis:twonode}
+Let $Q,h$ be $p$-powers with $Q/h=q^k$, $k\ge1$, let $b=Q-h$,
+$c=eQ+d$, and suppose $d>0$, $V\ge0$, $e\mid d,V$ and $d+V<h$.
+Suppose the polynomial equation of Lemma~\ref{vis:local} holds
+with $H(\theta)=1$ and $\deg H\le qV/e$. Then $V=0$, $h=Q/q$,
+and $h/(h-d)$ is a positive power of $q$.
+\end{lemma}
+\begin{proof}
+By raising the equation to a common $p$-power we may take $Q=q^N$.
+Indeed the power-sum and singleton cutoff polynomials commute with
+this scaling by interpolation at all nodes. Set $D=Q/q$, $L=h-d-V$,
+$w=qQ-L$, $m=w/e$ and $m_0=m-Q=(Q-L)/e$.
+The forcing is nonzero, has degree at most
+$(Q-qh+qc+qV)/e=w+m-Q$, and vanishes at $\theta$ to order at least
+$c$. For this last assertion use the singleton divisibility in
+Lemma~\ref{lift:interpolation}. Thus $g$ has a zero of order at
+least $eD$ at $\theta^q$: both the forcing and $(\theta-y)^wg$
+vanish to order at least $eQ$ at $\theta$. A nonzero $g$ of degree
+below $m$ has image of degree $w+\deg g$, forcing
+$\deg g\le m_0<eD$, impossible. Here $q<(q-1)^2$ for $q>2$.
+Divide $g$ and its forcing by its leading coefficient.
+
+Reversing $g$ gives $U(z)=z^m g(1/z)$, with $U(0)=1$, and
+$U(z^q)\equiv(1-\theta z)^wU(z)\pmod{z^Q}$.
+Indeed $qm=w+m$ and $(-1)^w=1$ in $K$, because $e\mid w$.
+By Lemma~\ref{short:reverse}, using $-w\equiv L\bmod Q$ and Frobenius,
+gives $U\equiv A_L=\prod_{i\ge0}(1-\theta z^{q^i})^L\bmod z^Q$.
+The quotient $U/(1-\theta^qz)^{eD}$ is a polynomial of degree
+at most $m_0+D<Q$. Modulo $z^Q$ it is $(1-\theta^Qz^D)A_L$,
+since $(1-\theta^q z)^{qD}\equiv1\bmod z^Q$.
+If $a_n=[z^n]A_L$, then
+$a_{n+D}=\theta^Q a_n$ for $m_0<n<Q-D$.
+Since $a_{n+D}\in\F_q[\theta]$ has degree at most $n+D<Q$,
+this forces $a_n=0$ throughout that interval.
+
+Let $u=p^{v_p(L)}$ and take the least $j$ with $uq^j\ge Q$.
+For $n=u(1+q+\cdots+q^{j-1})$ one has $en=uq^j-u\ge Q-L$.
+Equality requires $L=u$ and $uq^j=Q$, so $L$ is a $q$-power.
+Also $uq^{j-1}\le Q/p$ since both are $p$-powers and
+$uq^{j-1}<Q$. Thus $n<Q-D$ follows from $q^2\le p(q-1)^2$.
+For $q\ge4$ this follows from $q^2\le2(q-1)^2$, and for $q=3$
+one has $p=3$. On the other hand
+$[\theta^{uj}]a_n=(-L/u)^j\ne0$ in $\F_q$.
+After taking out the $u$th power, such a monomial chooses $j$ powers
+of $q$ adding to $n/u=1+q+\cdots+q^{j-1}$. The latter has digit
+sum $j$, so no carries occur and exactly one power is chosen at
+each of the first $j$ positions. If $L$ were not a $q$-power this
+would give a nonzero $a_n$ strictly inside the vanishing interval.
+
+Write $L=q^\alpha$. Now $A_L\bmod z^Q$ is
+$\prod_{i=\alpha}^{N-1}(1-\theta^Lz^{q^i})$, of degree $m_0$.
+The quotient of $U$ computed above agrees with
+$(1-\theta^Q z^D)$ times this polynomial modulo $z^Q$; both
+have degree $<Q$, so they agree identically. Restoring the removed
+factor and reversing gives
+\[
+ g(y)=(y-\theta^q)^Q B_0(y),\qquad
+ B_0(y)=\prod_{i=0}^{N-\alpha-1}(y^{q^i}-\theta)^L .
+\]
+Since $B_0(y^q)/B_0(y)=(y^Q-\theta^L)/(y-\theta)^L$,
+the normalized forcing is
+$(\theta^{qQ}-\theta^L)(y-\theta)^w B_0(y)$.
+Each $y^{q^i}-\theta$ is irreducible over $K$ by Eisenstein at
+$\theta$, and they are pairwise distinct. Consequently
+$G_c=C\prod_{i\ge0}(y^{q^i}-\theta)^{r_i}$ with finite support,
+$r_i\le L$ for $i\ge1$. The other factors $P_b,H$ are both $1$
+at $\theta$, so $r_0=w+L=qQ$.
+
+Now $G_c(y_1)=\ell_1^c$ and
+$G_c(y_2)=\ell_2^c(1+S_1(c))$. Divide these evaluations and put
+$x=\theta^{-1}$. Removing the powers of $\theta$ and the constant
+unit gives the exact equality
+\[
+ 1+S_1(c)=
+ (1-x^{q^2-1})^{-c}
+ \prod_{i\ge0}
+ \left(\frac{1-x^{q^{i+2}-1}}{1-x^{q^{i+1}-1}}\right)^{r_i}.
+\]
+The discarded monomial and unit must both be $1$ because the two
+normalized sides have constant coefficient $1$.
+When the net exponent $s_i$ of $(1-x^{q^i-1})$ is nonzero, its
+first nonconstant degree is $(q^i-1)p^{v_p(s_i)}$, also for
+negative exponents. These degrees are distinct as $i$ varies
+by their prime-to-$p$ parts. If any such degree were at most $c$,
+the least would survive in the product, contradicting
+$v_\infty S_1(c)>c$. This strict inequality follows by cancellation
+of the $q$ leading coefficients of the degree-one monic summands.
+At $i=2$ the net exponent is $r_0-r_1-c=Q-(d+r_1)$.
+If $D\nmid d+r_1$, the first degree is at most
+$(q^2-1)D/p<eQ<c$. Hence $D\mid d+r_1$. But
+$0<d+r_1\le d+L=h-V\le h\le D$. Thus $h=D$, $V=0$,
+and $h-d=L$. In the normalized scale both $h$ and $L$ are
+$q$-powers with $h>L$; their ratio is unchanged by the initial scaling.
+\end{proof}
+
+\begin{corollary}\label{vis:classification}
+For $q>2$ the nonsingleton Eulerian words are the canonical words
+$E_r(B,g)$ and the $p$-power scalings of
+$(e,e^2)$ and $(eq^j,q^{j+2}-1-eq^j)$, $j\ge1$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{q-power-terminal:thm:shape} with $V=0$.
+In its perturbed double case write $d=eD_0>0$ for the perturbation.
+The bound $d\le h$ is strict since $e\nmid h$. Lemmas
+\ref{vis:local} and \ref{vis:twonode} give $h=Q/q$ and
+$h/(h-d)=q^j$, $j\ge1$. Descending from the normalized scale,
+$h-d$ is a $p$-power, since it is a positive integer whose
+multiple by a $p$-power is a $q$-power. The double is therefore
+$(h-d)(eq^j,q^{j+2}-1-eq^j)$.
+
+In depth $r\ge3$ a positive perturbation in the shape theorem has
+$d\le B/q\le Q/q^2$, where $Q=q^{r-2}B$. Its terminal double
+$(eQ/q,eQ+d)$ is Eulerian by suffix inheritance. Applying the
+double result with deficit $Q/q$ gives
+$d\ge (1-1/q)Q/q>Q/q^2$, a contradiction.
+The canonical words are Eulerian by Proposition~\ref{can:cutoffs}:
+their normalized cutoff divided by the singleton cutoff of the
+same weight tends to the ratio of their nonzero leading coefficients.
+Both polynomials have the same degree by
+Lemmas~\ref{can:interp} and \ref{lift:interpolation} and
+Proposition~\ref{can:cutoffs}. The singleton of that weight is
+Eulerian. For the two exceptional families the evaluations are
+\cite[Thm.~3.1(2)]{LRT}, with $n=0$, $s_1=q-1$, $s_2=0$
+for the first family and $n=j$, $s_1=q-1$, $s_2=1$, $k_1=0$
+for the second. Frobenius supplies the common scalings.
+\end{proof}
+
+\begin{theorem}\label{vis:larger}
+For every $q>2$ and every positive word $I$,
+$\overline{\Z(I)}=0$ if and only if $I$ is Eulerian.
+\end{theorem}
+\begin{proof}
+A positive Eulerian word has weight a positive multiple of $e$ and
+its value is a rational multiple of the corresponding power of $\Z(e)$.
+Conversely, an invisible non-Eulerian word supplies $P,T$ as in
+Lemma~\ref{vis:local}, with $V>0$. Theorem~\ref{q-power-terminal:thm:shape}
+applies to this particular primitive suffix and extension.
+The exceptional diagonal alternative requires $V=0$.
+The unperturbed alternative makes $T$ canonical, hence Eulerian.
+If $T$ has depth at least three and perturbation $d>0$, then
+$d\le Q/q^2$ by the shape bound; the terminal double of the
+proper Eulerian suffix is Eulerian. The double bound just proved
+again gives $d>Q/q^2$. Thus $T=(Q-h,eQ+d)$ with
+$0<d$, $V+d\le h$, strictly since $e\mid V+d$ and $e\nmid h$.
+Lemmas~\ref{vis:local} and \ref{vis:twonode} force $V=0$, the
+final contradiction.
+\end{proof}
+
+
+\section{Residual words of unequal depth over larger fields}\label{sec:larger-comparisons}
+\begingroup
+\providecommand{\ord}{\operatorname{ord}}\providecommand{\ini}{\operatorname{in}}
+\providecommand{\Z}{\zeta_A}\providecommand{\wt}{\operatorname{wt}}
+Throughout this section $q=p^f>2$ and $e=q-1$.
+\begin{theorem}\label{nov23-unequal-fields:th}\label{nov24-even-binary-doubles:thm:doubles}
+Let $S=(a,E)$ and $T=(A,F)$ have equal weight $w$, with positive
+Eulerian tails of depths $1\le d<n$. For any common prefix $U$, including
+the empty prefix, $\Z(U,S)$ and $\Z(U,T)$ are linearly independent over $\F_q$.
+\end{theorem}
+
+\subsection{The first chart and the valuation gap}\label{ch:nov23-global}\label{ch:nov23-unequal-fields}\label{ch:nov24-even-double-prefix}
+
+Suppose a proportionality holds with scalar $\lambda$. The common-prefix
+reduction gives an Eulerian difference $\delta=\Z(S)-\lambda\Z(T)$,
+allowing zero. With an empty prefix this difference is zero. Put $Y=1-X$.
+The kernel equation at $y=\theta X$ gives
+\begin{equation}\label{nov23-unequal-fields:chart}
+ P_a^0G_E^0\equiv\lambda P_A^0G_F^0\pmod {Y^w}.
+\end{equation}
+This is the congruence proved in Lemma~\ref{terminal:interval}, which
+also makes the two terminal orders equal.
+If $e\nmid a$ then $e\nmid w$ and coinvariance gives $\delta=0$.
+Dilation $\theta\mapsto u\theta$, $u\in\F_q^\times$, projects the summands
+of top degree $j$ to the character $u^{-aj}$, since all tail entries
+are divisible by $e$. The unique least-valuation staircase has top
+degree $d$ on one side and $n$ on the other. Its character must agree
+on both sides, so $d\equiv n\bmod e/\gcd(e,a)$. In particular
+adjacent depths always require $e\mid a$.
+
+For heads with common residue $\epsilon\in\{1,\ldots,e\}$ one has
+$P_a^0\equiv X^{q(a-\epsilon)/e}U_\epsilon(Y)\bmod Y^a$ for a unit
+independent of $a$. Indeed for $\mathcal E=z+\sum_{i\ge1}Y^{q^i}z^{q^i}$,
+\[
+ (1-\mathcal E)^{-1}=(\mathcal E+\cdots+\mathcal E^e)/(z-X^qz^q).
+\]
+Only $\mathcal E^\epsilon$ contributes to the head coefficient.
+After factoring the indicated monomial, extend its numerator sum from
+degrees $j\le a$ to all $j\equiv a\bmod e$. Each omitted term has
+$Y$-order at least $j-\epsilon\ge a$.
+
+For a nondiagonal classified tail of depth $j\ge2$, let $Q$ be its
+terminal scale, $B_j=Q/q^{j-2}$ and $h_j$ its deficit. Its weight,
+staircase valuation and first-chart cutoff are
+\begin{equation}\label{shorter:taildata}
+ W_j=qQ-h_j,\qquad V_j=(j-1)qQ-(qQ-B_j)/e,\qquad
+ G_j^0=\kappa Y^{qQ}X^{(B_j-qh_j)/e},\quad 0<h_j\le B_j/q .
+\end{equation}
+Here and below $\kappa$ denotes a nonzero scalar. For a canonical tail,
+apply $\nu_i(B-h)=B(q^i-1)$ from Lemma~\ref{can:interp} down the
+staircase. The recurrence at $y=\theta X$ from Theorem~\ref{round:bound} multiplies the limiting head
+$P_{B-h}^0=X^{(B-qh)/e}$ by its suffix cutoff up to a scalar;
+$P_{eB}=1$. For an exceptional double the head $eQ/q$ gives
+$V_2=eQ$ and $P_{eQ/q}=1$. Its terminal singleton is $e(Q+D)$
+with $D=(Q/q-h_2)/e$. Whenever $0\le D\le(Q+D)/q<Q$,
+the Lucas sum of Section~\ref{ch:general-chart} for this singleton
+is $\kappa Y^{qQ}X^{qD}$: the permissible digits are precisely the
+subdigits of $D$, and the binomial theorem sums them. This proves
+\eqref{shorter:taildata} also for the exceptional double.
+
+A singleton $c=eC$ has first-chart order $L(c)=q(C-B(C))\le qc/e$
+in the notation of Section~\ref{ch:general-chart}. If $L(c)=qQ$,
+put $D=B(C)$. Then $C=Q+D$, $D\le C/q<Q$, and the preceding
+Lucas formula applies. With $B_1=qQ$ and $h_1=Q-eD$,
+all three identities in \eqref{shorter:taildata} hold for $j=1$,
+including $V_1=0$. Here $0<h_1\le Q$ since $e>1$ is coprime to $Q$.
+
+A diagonal double $(eJ,e^2J)$ has order, weight and valuation
+$qeJ$ and limiting cutoff $\kappa Y^{qeJ}$, by the same Lucas sum.
+Its order differs from that of a nondiagonal nonsingleton since
+$e>1$ is coprime to $p$. Equality of terminal orders excludes that
+comparison and forces a common scale for any two nondiagonal tails.
+
+Thus two nondiagonal tails, including the singleton with matched order,
+share the data \eqref{shorter:taildata}. Put $t=w-qQ$, so the heads
+are $t+h_d$ and $t+h_n$. For $t>0$, divide
+\eqref{nov23-unequal-fields:chart} by $Y^{qQ}$;
+the common head unit cancels modulo $Y^t$. The scalar is fixed at $Y=0$,
+leaving $X^{(B_d-B_n)/e}\equiv1\bmod Y^t$.
+Since $B_d=q^{n-d}B_n$, its order of discrepancy is $B_n$. In all cases
+\begin{equation}\label{nov23-unequal-fields:bound}
+                              t\le B_n .
+\end{equation}
+If $n\ge d+2$, then $a\le B_d/q+B_d/q^2$. Clearing the common
+denominator $\ell_d^a$ gives $\nu_d(a)\le aq(q^d-1)/e$.
+Consequently, with $B=B_d$,
+\[
+ \nu_d(a)\le q(q+1)Q/e-(q+1)B/(qe)
+       <2qQ-(B-B_n)/e\le V_n-V_d .
+\]
+The strict gap is $q(q-3)Q/e+B/(qe)+B_n/e>0$. This deals with
+every gap of two or more, including $d=1$.
+
+The remaining diagonal comparison has a singleton opposite $(eJ,e^2J)$.
+Write $H=qJ$. The first-chart order of the singleton must be $eH<w$,
+so $c=e(eJ+D)$ with $D=B(c/e)\le J$. Equality $D=J$ would give
+$c/e=qJ$ with $B(c/e)=0$. Thus $D<J$; only subdigits of $D$ enter
+the Lucas sum, giving $G_c^0=\kappa Y^{eH}X^{qD}$.
+The head relation $a=A+e(J-D)$ and the common head unit now give
+$X^{qJ}\equiv1\bmod Y^A$. Hence $A\le H$ and $a\le(2q-1)J<2H$.
+
+
+
+\subsection{A single adjacent-depth estimate}\label{ch:nov24-char-two-adjacent}
+In the nondiagonal case set $H=B_n=B_d/q$, and for the diagonal
+singleton comparison keep $H=qJ$. In both cases $n=d+1$ and
+\[
+ e\mid a,\qquad a\le2H,\qquad A\ge a-H,\qquad
+ V_n-V_d=H(q^d-1).
+\]
+Suppose a $p$-power $R\le H$ satisfies $a<eR$ and
+$a-1\preceq_p eR-1$. Allocate the packet $eR-a$ first, then
+$eRq^{i-1}-eRq^{i-2}$ for $2\le i\le d$. These packets have no
+carries: the cumulative exponent before packet $i$ is $eRq^{i-2}-1$,
+whose digits lie below $Rq^{i-1}$ and fit into $eRq^{i-1}-1$.
+The minimum-cost formula gives
+$\nu_d(a)\le \sum_{i=1}^d eRq^{i-1}=R(q^d-1)$.
+The longer valuation is then strictly larger even with a common prefix.
+
+For odd $p$ use $R=H$. The digits of $eH-1$ below $H$ are full and
+its digit at $H$ is $p-2\ge1$. This leaves only $q=3$, $a=2H$.
+For $p=2$, $q\ge4$, the same trial works when $a\le H$.
+If $H<a<2H(1-1/q)$, one of the binary places $2H/q,4H/q,\ldots,H$
+is absent from $a-1$. At that place $R$, one has $eR>a$ and
+$a\le qR$; the only missing digit of $eR-1$ below $qR$ is $R$.
+The remaining adjacent cases with $d\ge2$ now have a single
+proof. In odd characteristic the only endpoint is $q=3$, $a=2H$.
+In characteristic two one has $q\ge4$ and $a\ge2H(1-1/q)>H+H/q$.
+In both cases $t\le H$ forces the shorter deficit to equal $H$:
+every smaller allowed deficit is at most $H/q$. Then $t=a-H>0$.
+The shorter tail with initial scale $qH$ and maximal deficit $H$
+is canonical (the exceptional double has strictly smaller deficit).
+The longer tail is canonical by depth and has deficit $g\le H/q$.
+Lemma~\ref{short:nested-canonical} gives $\nu_1(a)\le eH$ since
+$H-\nu_1(A)<H$. Start with a minimizing first packet, whose cumulative
+head is $C=\nu_1(a)$. For the second packet take $eqH-C$:
+this is positive and divisible by $e$, and $C-1<qH$ fits digitwise
+into $eqH-1$. Thereafter continue the geometric packets above.
+Thus $\nu_d(a)\le C+\sum_{i=1}^{d-1}eHq^i\le H(q^d-1)$,
+and the longer valuation is strictly larger even after a prefix.
+
+
+It remains to treat the shorter singleton, $d=1$. For $q=2^f\ge4$
+write $a=2H-u$, $0<u\le2H/q$ (as $e\nmid2H$). If $u$ has at
+least two binary units, choose one of them $V$ and the power of two
+$r\in\{1,2,\ldots,q/2\}$ congruent to $V/(2H)$ modulo $e$.
+The positive packet $K=u-V+(r-1)2H$ uses only bits available
+in $a-1$. Hence $\nu_1(a)\le a+K=2rH-V<qH$.
+But $\nu_2(A)>2A\ge2(H-u)\ge H$, and the longer tail adds $eH$.
+This leaves $u=2x$ with $x=H/q^k$, $k\ge1$, since a single
+binary unit $u$ is congruent to $2H\bmod e$.
+
+
+
+\subsection{The ternary singleton endpoint}\label{ch:nov23-ternary-unequal}\label{ch:nov23-ternary-prefix}
+For $q=3$ the remaining endpoint has $a=2H$. The diagonal bound
+is strict, so $t=h_1=H$, $c=2H$ and $v=3H$. Here $w=4H>v$,
+$\nu_1(a)=6H$ by Lemma~\ref{can:interp}, and the coefficient bound
+in Lemma~\ref{short:nested-canonical} holds with
+$L=\min(6H,2H+\nu_1(A))>2H$, since either double has first level $2H$. The singleton coefficient is
+$-1/(\theta^H-\theta^v)$. For a canonical double, its coefficient
+in \eqref{short:equal-jet} first differs after matching the scalar
+at relative order $v-H=2H$. For an exceptional double the factor
+$(\theta^{H/q}-\theta^H)/(\theta^g-\theta^H)$ first differs from one
+at relative order $H-H/q$, since $g<H/q$.
+Both discrepancies occur before $L$, a contradiction.
+
+\subsection{The characteristic-two singleton endpoint}\label{ch:nov24-even-binary-doubles}
+Let $q=2^f\ge4$. For $a=2H-2x$ as above, Carlitz's product gives
+$\nu_1(a)=2eH$, while the longer tail has valuation $eH$.
+Thus empty-prefix equality would require $\nu_2(A)=eH$.
+
+\begin{lemma}\label{nov24-even-binary-doubles:lem:obstruction}
+For every multiple $A>0$ of $e=2^f-1$, $f\ge2$, and every power
+of two $H$, one has $\nu_2(A)\ne eH$.
+\end{lemma}
+\begin{proof}
+Suppose the minimizing carry-free packets $m,n$ give
+$2A+2m+n=eH$. Interchanging slots shows $m\le n$. Put $z=A+m$.
+Then $e\mid z$, $0<z<eH/2$, and $z-1$ is bitwise disjoint from $n$.
+Since $H\mid z$ would force $eH\mid z$, write $z=MH+v$, $0<v<H$.
+Below $H$ the bits of $n=-2v\bmod H$ are the complement of the
+bits of $2(v-1)+1\bmod H$. Disjointness therefore forces every
+occupied positive position of $v-1$ to have its predecessor occupied.
+Hence $v$ is a power of two. We have $0\le M\le q/2-1$; the residue
+$s$ of $v/H$ modulo $e$ is one of $1,2,\ldots,2^{f-1}$ in
+successive powers of two. Thus $M+s=e$, giving $M=q/2-1$,
+$s=q/2$, and $n=H-2v$. The order of two modulo $e$ is $f$, so
+$H/v=2q^i$, with $i\ge1$ by positivity of $n$. In particular
+$n\ge2ev$. As $m\le n<H$ and $m$ uses only bits of $z-1$,
+we have $m<v$. All bits from $v$ through $H/2$ are free in
+$z-1=(A-1)+m$. Replacing $n$ by $ev$, whose highest bit is
+at most $H/4$, is an admissible lower-cost assignment.
+\end{proof}
+
+For a nonempty prefix write $S=(a,c)$, $T=(A,F)$ and
+$V=eH+\nu_2(A)$. The longer residual must have strictly smaller
+valuation to offset its larger prefix degrees; hence $V<2eH=\nu_1(a)$.
+Let $\delta_0,\delta_1$ be the coinvariant residual differences retaining
+respectively none and only the last prefix entry $b$.
+
+At $y=\theta^{q^2}X$ the forcing from $S$ has level
+$\nu_2(a)>2eH$. The forcing from $T$ has level $V$ and initial
+polynomial equal to $R_{A,2}$ times a monomial, by
+Proposition~\ref{third:stairs}. The residual valuation is $V$.
+After removing a monomial factor, Lemma~\ref{third:leading} gives
+$R_{A,2}(X)-\alpha X^{qA/e}$ for the initial polynomial of
+$g_{\delta_0}$, up to a nonzero scalar. This polynomial is nonzero
+since $\deg R_{A,2}<qA/e$. Its order $M$ at one is either zero
+or, by Lemma~\ref{round:oneorder}, satisfies
+$q^2M=L(C_2(A))$.
+
+The forcing for $\delta_1$ has level $\nu_2(b)+V$ and order $M$.
+Each value in $\delta_1$ has larger valuation: the shorter
+residual alone has valuation $2eH>V$, and the longer word
+uses $\nu_3(b)>\nu_2(b)$ at its head. Lemma~\ref{third:leading}
+therefore gives the same order $M$ for $g_{\delta_1}$ at chart two.
+On the other hand, both $G_c$ and $G_F$ have a zero of order
+at least $c+1$ at $\theta$. For the latter, the nondiagonal
+double has order $qH>c$ by \eqref{short:equal-jet}, and the
+diagonal cutoff is divisible by $(y-\theta)^{eH}$ with $eH>c$.
+The cutoff equation for $\delta_0$ gives $g_{\delta_0}$ a zero
+of order $\ge(c+1)/q$ at $\theta^q$. The equation for $\delta_1$
+first gives a zero of order $\ge w/q$ there and then a zero of order
+$\ge(c+1)/q^2$ at $\theta^{q^2}$. The root at $\theta^{q^2}$ gives a factor $(X-1)^{\lceil(c+1)/q^2\rceil}$ before and after taking the initial polynomial. Hence $c+1\le q^2M$.
+
+Write $C_2(A)=\nu_2(A)-(A+m)$, where $m$ is the packet of
+cost two. In the nondiagonal case $C_2(A)<eH$ and $c\ge eH$.
+Monotonicity gives $L(C_2(A))\le L(e(H-1))\le eH$:
+all digits below $H$ are available in $H-1$, so
+$B(H-1)=\lfloor(H-1)/q\rfloor$. In the diagonal case $H=qJ$,
+$c=e(eJ+D)\ge e^2J$, and
+$A=a-e(J-D)\ge2H-2H/q-eJ=eJ$.
+Thus $C_2(A)<eH-A\le e^2J$, and
+Lemma~\ref{third:mono} gives $L(C_2(A))\le e^2J$.
+In both cases $q^2M\le c$, a contradiction.
+
+\endgroup
+
+\section{Equal residual depths over every finite field}\label{short:equal}\label{ch:equal-depth}
+\begin{theorem}\label{prefix-extension-thm:prefix}\label{equal-depth-thm:main}
+Let $(a,E),(A,F)$ have equal weights and distinct heads, with Eulerian
+tails of the same depth $r\ge2$. Then for every prefix $U$ their
+Thakur values after $U$ are linearly independent over $\F_q$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{terminal:interval}, proportionality forces equal terminal
+orders. For $q>2$ a diagonal double has order $qeD$, different from
+each nondiagonal order $qQ$; here $D,Q$ are $p$-powers, and $e>1$.
+Equal diagonal orders identify the tails and heads.
+For the other tails put $v=qQ$, $B=Q/q^{r-2}$, and $t=w-v$.
+For $q=2$ take $Q=N$ in Section~\ref{binary:jets}.
+Write the tail weights as $v-h,v-H$, so the heads are $t+h,t+H$.
+The deficits are distinct since the heads differ.
+
+First suppose both deficits are positive. The tail valuations agree
+by \eqref{shorter:taildata} or the binary table in Section~\ref{sec:binary-comparison}.
+For $t\le0$, Lemma~\ref{round:head} separates the head valuations,
+and the common prefix contributes equally. For $t>0$ two canonical
+tails are separated by Theorem~\ref{can:separation}; the other
+possibility involves a positive-deficit double $N_g$ and is excluded
+by the coefficient comparison following \eqref{short:equal-jet}.
+
+The remaining pairs have $q=2$, one zero deficit and $t>0$.
+All tails have $\Lambda_1\ge v-B$, so Lemma~\ref{short:nested-canonical}
+requires $\theta^v c_E,\theta^v c_F$ to agree through all orders
+below $L=v-B+\min(\nu_1(a),\nu_1(A))$ at infinity.
+For $I,II$ the first discrepancy from one has order $v-B$ by
+Lemma~\ref{binary:zero-coeff}; for $C_g$ it has order $v-g>v-B$,
+and for $N_g$ it has order $B/2$ at $v=2B$. For $Y_3$ it has
+order $2J<v-B$ and the opposite tail is canonical.
+
+For $Y_2$, write $u=\theta^{-J}$. Its normalized coefficient is
+$(1+u+u^2)/(1+u)^5=1+u^2+u^3+O(u^5)$, while a canonical one
+first differs from one later. The normalized coefficient of $N_g$ is
+$(1+u^2)/((1+\theta^{-(4J-g)})(1+\theta^{-(8J-g)}))$.
+For $g<J$ the discrepancy is at $3J$; for $g=J$ the ratio is
+$(1+u+u^2)^2(1+u^7)/(1+u)^6$ and first differs at $6J$.
+In the latter case the heads are $a,a+J$ with equal degree-two
+valuation, since both middle letters have degree-one valuation $4J$.
+As $\nu_2(x)=2D_x+\lb(D_x)$ determines $D_x=x+\lb(x)$,
+the lowbits of $a,a+J$ differ by $J$ and are therefore $2J,J$.
+Thus $4J\mid D_a=D_{a+J}$, giving $L\ge8J$.
+Every discrepancy lies strictly below $L$.
+\end{proof}
+
+\begin{lemma}\label{can:trace-interpolation}
+Let $B$ be a $p$-power, $0<c<B$, and
+$\sum_{u\in\F_q}(\theta+u)^c=-1$. Writing
+$f^{[B]}(X)=\sum f_i^BX^i$ for $f=\sum f_i\theta^i$, one has
+\[
+ \sum_{\substack{\deg f\le n\\ f\ {\rm monic}}}
+       f^{c-B}f^{[B]}(X)
+   =S_n(B-c)\prod_{j=0}^{n-1}(X-\theta^{Bq^j}).
+\]
+\end{lemma}
+\begin{proof}
+Lucas's theorem applied to the hypothesis gives $e\mid c$ and forbids
+any proper nonempty selection of its base-$p$ digit units of sum divisible
+by $e$. Some cyclic rotation of the digit classes modulo $f_0=\log_p q$
+has digit sum $e$ in base $q$: otherwise all rotated sums are multiples
+of $e$ at least $2e$, and deletion of one unit leaves them all at least
+$e$, contradicting Lemma~\ref{main-lem:packet}.
+
+At $X=\theta^{Bq^j}$ the left side sums $f^{m}$ for
+$m=c+B(q^j-1)>0$. In the same rotation its digit sum is at most
+$(j+1)e$: $B(q^j-1)$ has $jf_0$ consecutive digits $p-1$.
+The sum over all $n+1$ coefficients multiplies the monic sum by $e$.
+A surviving monomial would assign a positive multiple of $e$ to each
+coefficient without a base-$p$ carry, requiring rotated digit sum at
+least $(n+1)e$. This proves the $n$ claimed roots. The degree is at
+most $n$, and its leading coefficient is $S_n(B-c)$.
+\end{proof}
+
+\subsection{The first coefficient of an exceptional double}\label{ch:exceptional}
+For every $q$, put $r=2$, $B=qD$, $v=qB$ with $D$ a $p$-power.
+At positive deficit $g$ the two possible nondiagonal tails are
+\[
+ C_g=(B-g,eB),\qquad N_g=(eD,v-g-eD).
+\]
+For $C_g$ one has $B/g=q^k$, $k\ge1$; for $N_g$ one has $D/g=q^j$,
+$j\ge1$. Put $X=\theta^D$, $Y=\theta^B$, $V=\theta^v$, and $Z=\theta^g$.
+Both cutoff polynomials vanish to order $v$ at $y=\theta$.
+Their coefficients of $(y-\theta)^v$ are respectively
+\begin{equation}\label{short:equal-jet}
+ c_C(g)=\frac1{Z-V},\qquad
+ c_N(g)=\frac{X-Y}{(Z-Y)(Z-V)} .
+\end{equation}
+For $C_g$, this is Proposition~\ref{can:cutoffs}: the factor
+$V-y^v$ contributes $-1$, the remaining normalized factor equals
+$-1$ at $\theta$, and $P_{B-g}(\theta)=1$.
+
+To prove the second formula, write $a_0=eD$, $b=v-g-a_0$, $w=v-g$,
+and $\rho=(Z-X)/(Y-V)$. For $n\ge0$ one has
+\begin{equation}\label{short:weak-increment}
+ F_{n+1}(a_0)S_n(b)=S_n(w)+\rho S_{n-1}(w),\qquad S_{-1}=0 .
+\end{equation}
+Put $A_n=F_{n+1}(a_0)$, $B_n=F_{n+1}(b)$ and $T_j=\theta^{vq^j}$.
+Write $J_n(U)=\prod_{j<n}(U-T_j)$. Since
+$\sum_{u\in\F_q}(\theta+u)^{eD}=-1$, Lemma~\ref{can:trace-interpolation}
+with scale $v$ and $c=eD$ gives $B_n=k_nJ_n(Z)$ and
+$F_{n+1}(eB)=k_nJ_n(X)$ for the same $k_n$.
+The singleton formula in Proposition~\ref{can:cutoffs} gives
+\[
+ F_{n+1}(eB)=\ell_n^{-eB}(Y-T_n)/(Y-V)=\ell_n^{-v}J_n(X)^q .
+\]
+The last equality follows by cancelling the factors of $\ell_n$.
+Thus $B_n=\ell_n^{-v}J_n(X)^eJ_n(Z)$, the specialization of
+Pellarin's finite twisted sum used here \cite[(5), p.~80]{PellarinTate}.
+The singleton formulas give
+$A_n=\ell_n^{-qD}\prod_{j<n}(X-T_j)$ and
+$S_n(w)=\ell_n^{-v}\prod_{j<n}(Z-T_j)$. For the first identity use
+$H_{a_0}=(X-y^{qD})/(X-Y)$ in Proposition~\ref{can:cutoffs}.
+The products telescope to
+\[
+ (Y-V) A_nB_n=(Y-T_n)S_n(w),\qquad
+ A_n/A_{n-1}=(X-T_{n-1})/(Y-T_{n-1}).
+\]
+Since $(V-T_n)S_n(w)=(Z-T_{n-1})S_{n-1}(w)$, subtraction gives
+\eqref{short:weak-increment} for $n\ge1$. At $n=0$ both sides are one.
+
+
+Subtract the sum of \eqref{short:weak-increment} over $0\le n<N$
+from $F_N(a_0)F_N(b)$ to retain just the strict pairs. Interpolation gives
+\[
+ G_{N_g}(y)=G_{a_0}(y)G_b(y)-G_w(y)
+     -\rho(\theta-y)^wG_w(y^{1/q}).
+\]
+The first term has order at least $qD+b=v+D-g>v$ at $\theta$.
+Proposition~\ref{can:cutoffs} for the singleton $w=v-g$ gives first
+coefficient $-1/(Z-V)$ at order $v$ and the ratio
+\[
+ \frac{(\theta-y)^wG_w(y^{1/q})}{G_w(y)}
+        =\frac{V-y^{v/q}}{Z-y^{v/q}}.
+\]
+Evaluation at $\theta$ proves \eqref{short:equal-jet}.
+
+Suppose two positive-deficit doubles with heads $a,A$ and deficits
+$h,H$ give a proportional pair after a common prefix and $w>v$.
+Both doubles have $\Lambda_1=v-B$ by Proposition~\ref{third:stairs}
+and Lemma~\ref{can:interp} at their first entry. Taking
+$L=v-B+\min(\nu_1(a),\nu_1(A))$ in Lemma~\ref{short:nested-canonical}
+gives $\deg_\theta(c_E-\lambda c_F)\le-v-L$.
+
+Both coefficients have the same leading term of degree $-v$, forcing
+$\lambda=1$. For a mixed pair, $c_N(g)/c_C(g)$ differs from one
+first at relative order $B-D$ at infinity, while two canonical
+coefficients first differ at $v-\max(h,H)>B$. For two distinct
+noncanonical coefficients the first difference is at $B-\max(h,H)$
+from their factors $(\theta^g-Y)^{-1}$. Thus any pair involving
+$N_g$ has a discrepancy before relative order $B<L$, a contradiction.
+
+\subsection{Two canonical tails}\label{sec:canonical}
+
+
+
+\begin{theorem}\label{can:separation}
+For every prime power $q$ and $r\ge2$, let $E_g=E_r(B,g)$ and suppose $h<H\le B/q$ with
+$B/h,B/H$ positive powers of $q$. If $a=t+h>0$ and $A=t+H$,
+then $\Z(U,a,E_h)\ne\lambda\Z(U,A,E_H)$ for every prefix $U$ and
+$\lambda\in\F_q^\times$.
+\end{theorem}
+\begin{proof}
+For $t\le0$ the tail valuations agree by Lemma~\ref{can:interp}
+and the head valuations differ by Lemma~\ref{round:head}.
+For $t>0$ put
+$v=Bq^{r-1}$, $T=\theta^v$, $z_g=\theta^g$ and $w=v+t$.
+Under a putative proportionality let
+$\delta=\Z(a,E_h)-\lambda\Z(A,E_H)$, coinvariant by
+Lemma~\ref{cut:prefix}. Lemma~\ref{short:nested-canonical} gives
+$\lambda=1$ and $\min(\nu_1(a),\nu_1(A))\le B-H$. Since
+$\nu_1(u)>u$ and $a<A$, this gives $a<B-H$, $A<B$.
+Put $M(y)=c_rD_r(y^{1/q})$, a polynomial since $q\mid B$.
+By Proposition~\ref{can:cutoffs} and Lemma~\ref{short:divide},
+$g_\delta=M b$, with $\deg b\le(t+B/q)/e$, and
+\begin{equation}\label{can:strict}
+ b(y^q)-(\theta-y)^t(T-y^{B/q})b(y)=F(y),\qquad
+ F=\frac{P_aP_{B-h}}{z_h-T}-\frac{P_AP_{B-H}}{z_H-T}.
+\end{equation}
+Each of the $r$ factors in $D_r((\theta^q X)^{1/q})$ has
+$\theta$-degree $v$ and $\deg_\theta c_r=-(r-1)v$.
+The bound $\deg_\theta g_\delta(\theta^q X)\le-L$ in
+Lemma~\ref{short:nested-canonical} therefore gives
+$\deg_\theta b(\theta^q X)\le-v-L<B-2v$, since
+$L=v-B+\min(\nu_1(a),\nu_1(A))>v-B$.
+Set $Q_g=(z_g-\theta^B)(1+S_1(t+g))$. Evaluate \eqref{can:strict}
+at $\theta$ and then at $\theta^q$. Substituting
+$b(\theta^q)=(z_h-T)^{-1}-(z_H-T)^{-1}$ and using
+Lemma~\ref{can:interp} gives
+\[
+ \frac{Q_h}{z_h-T}-\frac{Q_H}{z_H-T}
+ =\frac{b(\theta^{q^2})}{\ell_1^t},\qquad
+ \deg_\theta\frac{b(\theta^{q^2})}{\ell_1^t}
+ < B-2v+(q^2-q)\deg b-qt\le2B-2v\le-v.
+\]
+Write $c=B-a-H>0$. Since $h,H,B$ induce the same map on constants,
+$(z_g-\theta^B)S_1(t+g)=S_1(t)-\sum_u(\theta+u)^{B-t-g}$ and hence
+\[
+ Q_h-Q_H=(z_h-z_H)\bigl(1+\textstyle\sum_{u\in\F_q}(\theta+u)^c\bigr).
+\]
+This is a polynomial. The correction from replacing the second
+denominator by $z_h-T$ has degree $B+H-2v<-v$. If $Q_h-Q_H\ne0$, its quotient by $z_h-T$ has degree at least
+$-v$, a contradiction. Thus $\sum_u(\theta+u)^c=-1$.
+
+Apply Lemma~\ref{can:trace-interpolation} at $X=z_H,z_h$.
+The left sides are $F_{n+1}(a),F_{n+1}(A)$, and
+$\ell_n^{-B}\prod_{j<n}(z_g-\theta^{Bq^j})=S_n(B-g)$ by
+Lemma~\ref{can:interp}. Cross multiplication gives
+$F_{n+1}(a)S_n(B-h)=F_{n+1}(A)S_n(B-H)$ for every $n$.
+In $F_N(a)F_N(E_h)$ the pairs where the singleton degree does not exceed
+the leading tail degree $n$ have total
+$\sum_{n<N}F_{n+1}(a)S_n(B-h)F_n(J)$, with $J$ the common suffix
+after $B-h$. These sums cancel on subtracting the analogous product
+for $H$, leaving precisely the strict cutoff difference.
+For $n>r$, divide the resulting strict cutoff difference by
+$F_n(a)F_n(E_h)$ and apply Proposition~\ref{can:cutoffs} with
+$X_n=y_{n-1}^{B}$. This gives
+\[
+ 1-\frac{(z_H-X_n)(z_h-T)}{(z_H-T)(z_h-X_n)}
+   =\frac{(T-X_n)(z_H-z_h)}{(z_H-T)(z_h-X_n)} .
+\]
+Its valuation is $v-H$ since $\deg_\theta X_n>v$. The factor
+$F_n(a)F_n(E_h)$ has the fixed staircase valuation, while the
+strict difference vanishes for $n\le r$. Lemma~\ref{base:prefix}
+therefore excludes proportionality after every common prefix.
+\end{proof}
+
+\begingroup\small
+\begin{thebibliography}{HHLL}
+\setlength{\itemsep}{2pt}
+\bibitem[AT]{AT90} G.~W. Anderson and D.~S. Thakur,
+\href{https://doi.org/10.2307/1971503}{Tensor powers of the Carlitz module and zeta values},
+\emph{Ann. of Math.} (2) \textbf{132} (1990), 159--191.
+\bibitem[Ca]{Ca35} L. Carlitz,
+\href{https://doi.org/10.1215/S0012-7094-35-00114-4}{On certain functions connected with polynomials in a Galois field},
+\emph{Duke Math. J.} \textbf{1} (1935), 137--168.
+\bibitem[Ch]{Chang} C.-Y. Chang,
+\href{https://doi.org/10.1112/S0010437X1400743X}{Linear independence of monomials of multizeta values in positive characteristic},
+\emph{Compos. Math.} \textbf{150} (2014), 1789--1808.
+\bibitem[CPY]{CPY} C.-Y. Chang, M.~A. Papanikolas and J. Yu,
+\href{https://doi.org/10.4171/JEMS/840}{An effective criterion for Eulerian multizeta values in positive characteristic},
+\emph{J. Eur. Math. Soc.} \textbf{21} (2019), 405--440.
+\bibitem[Che]{Chen} H.-J. Chen,
+\href{https://doi.org/10.4310/AJM.2017.v21.n6.a6}{Anderson--Thakur polynomials and multizeta values in positive characteristic},
+\emph{Asian J. Math.} \textbf{21} (2017), 1135--1152.
+\bibitem[HHLL]{HHL} J. Hu, H. Huang, L. Lai and K. Li,
+\href{https://arxiv.org/abs/2608.26636}{$\F_q$-linear relations among Thakur's multiple zeta values in positive characteristic},
+arXiv:2608.26636 (2026).
+\bibitem[LRT]{LRT} J.~A. Lara Rodr\'iguez and D.~S. Thakur,
+\href{https://arxiv.org/abs/1312.4928}{Zeta-like multizeta values for $\F_q[t]$},
+\emph{Indian J. Pure Appl. Math.} \textbf{45} (2014), 785--798.
+Equation numbers refer to the linked version.
+\bibitem[Mi]{Mishiba} Y. Mishiba,
+\href{https://arxiv.org/abs/2601.00300v2}{Involution on a quotient space of multiple zeta values in positive characteristic},
+arXiv:2601.00300v2 (2026).
+\bibitem[Pe]{PellarinTate}
+F.~Pellarin, \emph{A note on multiple zeta values in Tate algebras},
+Riv. Mat. Univ. Parma (N.S.) \textbf{7} (2016), 71--100.
+\href{https://www.rivmat.unipr.it/fulltext/2016-7-1/pdf/4_Pellarin.pdf}{Journal article}.
+\bibitem[Sh]{Sheats} J.~T. Sheats,
+\href{https://arxiv.org/abs/math/9801158}{The Riemann hypothesis for the Goss zeta function for $\F_q[T]$},
+\emph{J. Number Theory} \textbf{71} (1998), 121--157.
+\bibitem[Th]{T09} D.~S. Thakur,
+\href{https://doi.org/10.1016/j.ffa.2009.04.002}{Power sums with applications to multizeta and zeta zero distribution for $\F_q[t]$},
+\emph{Finite Fields Appl.} \textbf{15} (2009), 534--552.
+\bibitem[ThS]{Survey} D.~S. Thakur, \href{https://www.sas.rochester.edu/mth/sites/dinesh-thakur/powersurveyfinal.pdf}{Power sums of polynomials over finite fields and applications: a survey}, \emph{Finite Fields Appl.} \textbf{32} (2015), 171--191.
+\bibitem[ThM]{ThSurvey} D.~S. Thakur,
+\href{https://doi.org/10.5802/jtnb.1009}{Multizeta values for function fields: a survey},
+\emph{J. Th\'eor. Nombres Bordeaux} \textbf{29} (2017), 997--1023.
+\bibitem[Ts]{Tsui} H.-C. Tsui,
+\href{https://arxiv.org/abs/2609.30823v2}{Mishiba's conjecture on the coaction of $\infty$-adic multiple zeta values},
+arXiv:2609.30823v2 (2026).
+\end{thebibliography}\endgroup
+\end{document}

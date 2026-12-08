@@ -1,0 +1,1452 @@
+name = "mzv_lean"
+version = "0.1.0"
+defaultTargets = ["MZVProof"]
+
+[[lean_lib]]
+name = "BinaryCases"
+
+[[lean_lib]]
+name = "BinaryDoubles"
+
+[[lean_lib]]
+name = "BinaryField"
+
+[[lean_lib]]
+name = "BinaryFrobenius"
+
+[[lean_lib]]
+name = "BinaryGrowth"
+
+[[lean_lib]]
+name = "BinaryGrowthDigits"
+
+[[lean_lib]]
+name = "BinaryGrowthExpansion"
+
+[[lean_lib]]
+name = "BinaryGrowthMinimum"
+
+[[lean_lib]]
+name = "BinaryMixed"
+
+[[lean_lib]]
+name = "BinaryOneLetter"
+
+[[lean_lib]]
+name = "BinaryProgress"
+
+[[lean_lib]]
+name = "BinarySameIndexFull"
+
+[[lean_lib]]
+name = "BinarySingletons"
+
+[[lean_lib]]
+name = "BinarySuffix"
+
+[[lean_lib]]
+name = "BlockDigits"
+
+[[lean_lib]]
+name = "BlockGrowth"
+
+[[lean_lib]]
+name = "BlockMinimum"
+
+[[lean_lib]]
+name = "BlockPlan"
+
+[[lean_lib]]
+name = "Canonical"
+
+[[lean_lib]]
+name = "CarlitzAllFields"
+
+[[lean_lib]]
+name = "CarlitzAnalytic"
+
+[[lean_lib]]
+name = "CarlitzAnalyticFamilies"
+
+[[lean_lib]]
+name = "CarlitzAnalyticGeometric"
+
+[[lean_lib]]
+name = "CarlitzAnalyticJets"
+
+[[lean_lib]]
+name = "CarlitzAnalyticKernel"
+
+[[lean_lib]]
+name = "CarlitzAnalyticLeading"
+
+[[lean_lib]]
+name = "CarlitzAnalyticMultiplicity"
+
+[[lean_lib]]
+name = "CarlitzAnalyticProductCharts"
+
+[[lean_lib]]
+name = "CarlitzAnalyticWeak"
+
+[[lean_lib]]
+name = "CarlitzBaseChange"
+
+[[lean_lib]]
+name = "CarlitzCanonicalAdjacent"
+
+[[lean_lib]]
+name = "CarlitzCanonicalComplement"
+
+[[lean_lib]]
+name = "CarlitzCanonicalCongruence"
+
+[[lean_lib]]
+name = "CarlitzCanonicalCutoffs"
+
+[[lean_lib]]
+name = "CarlitzCanonicalDepth"
+
+[[lean_lib]]
+name = "CarlitzCanonicalEuler"
+
+[[lean_lib]]
+name = "CarlitzCanonicalFirstChart"
+
+[[lean_lib]]
+name = "CarlitzCanonicalGaugeDescent"
+
+[[lean_lib]]
+name = "CarlitzCanonicalGauss"
+
+[[lean_lib]]
+name = "CarlitzCanonicalHead"
+
+[[lean_lib]]
+name = "CarlitzCanonicalHeadBounds"
+
+[[lean_lib]]
+name = "CarlitzCanonicalMixedGauge"
+
+[[lean_lib]]
+name = "CarlitzCanonicalNumerators"
+
+[[lean_lib]]
+name = "CarlitzCanonicalOrders"
+
+[[lean_lib]]
+name = "CarlitzCanonicalPeriodComparison"
+
+[[lean_lib]]
+name = "CarlitzCanonicalQuotient"
+
+[[lean_lib]]
+name = "CarlitzCanonicalReversal"
+
+[[lean_lib]]
+name = "CarlitzCanonicalRoot"
+
+[[lean_lib]]
+name = "CarlitzCanonicalRootInfinity"
+
+[[lean_lib]]
+name = "CarlitzCanonicalScalar"
+
+[[lean_lib]]
+name = "CarlitzCanonicalSeparation"
+
+[[lean_lib]]
+name = "CarlitzCanonicalStrictGauge"
+
+[[lean_lib]]
+name = "CarlitzClassification"
+
+[[lean_lib]]
+name = "CarlitzComparison"
+
+[[lean_lib]]
+name = "CarlitzConcreteReduction"
+
+[[lean_lib]]
+name = "CarlitzCutoffInterpolation"
+
+[[lean_lib]]
+name = "CarlitzCutoffLimits"
+
+[[lean_lib]]
+name = "CarlitzFiniteLine"
+
+[[lean_lib]]
+name = "CarlitzGeneratorLaw"
+
+[[lean_lib]]
+name = "CarlitzInterpolation"
+
+[[lean_lib]]
+name = "CarlitzInterpolationAmbient"
+
+[[lean_lib]]
+name = "CarlitzJets"
+
+[[lean_lib]]
+name = "CarlitzMomentSeries"
+
+[[lean_lib]]
+name = "CarlitzOneLetter"
+
+[[lean_lib]]
+name = "CarlitzPellarin"
+
+[[lean_lib]]
+name = "CarlitzPeriodResidual"
+
+[[lean_lib]]
+name = "CarlitzPolynomialEvaluation"
+
+[[lean_lib]]
+name = "CarlitzResidues"
+
+[[lean_lib]]
+name = "CarlitzSeries"
+
+[[lean_lib]]
+name = "CarlitzStuffle"
+
+[[lean_lib]]
+name = "CarlitzSubspace"
+
+[[lean_lib]]
+name = "CarlitzSubspaceNorm"
+
+[[lean_lib]]
+name = "CarlitzTerminal"
+
+[[lean_lib]]
+name = "CarlitzVisibility"
+
+[[lean_lib]]
+name = "CarlitzVisibilityReduction"
+
+[[lean_lib]]
+name = "CoactionConcrete"
+
+[[lean_lib]]
+name = "CoactionDescent"
+
+[[lean_lib]]
+name = "CoactionSupport"
+
+[[lean_lib]]
+name = "CoinvariantPeriod"
+
+[[lean_lib]]
+name = "CommonBasis"
+
+[[lean_lib]]
+name = "ConcreteCoaction"
+
+[[lean_lib]]
+name = "CutoffRatio"
+
+[[lean_lib]]
+name = "Cutoffs"
+
+[[lean_lib]]
+name = "DoubleComparison"
+
+[[lean_lib]]
+name = "EulerConcrete"
+
+[[lean_lib]]
+name = "EvenSingleton"
+
+[[lean_lib]]
+name = "ExtensionGrowth"
+
+[[lean_lib]]
+name = "ExtensionGrowthAtoms"
+
+[[lean_lib]]
+name = "ExtensionGrowthMatrix"
+
+[[lean_lib]]
+name = "FieldCharacteristic"
+
+[[lean_lib]]
+name = "FieldFrobenius"
+
+[[lean_lib]]
+name = "FieldMoments"
+
+[[lean_lib]]
+name = "FiniteFieldAverage"
+
+[[lean_lib]]
+name = "FiniteFieldCases"
+
+[[lean_lib]]
+name = "FractionLimit"
+
+[[lean_lib]]
+name = "GeneralGrowth"
+
+[[lean_lib]]
+name = "GlobalReduction"
+
+[[lean_lib]]
+name = "HarmonicProduct"
+
+[[lean_lib]]
+name = "ImpurePackets"
+
+[[lean_lib]]
+name = "InterpolationRational"
+
+[[lean_lib]]
+name = "JointAllFiniteFields"
+
+[[lean_lib]]
+name = "JointConcrete"
+
+[[lean_lib]]
+name = "JointOrders"
+
+[[lean_lib]]
+name = "JointPaper"
+
+[[lean_lib]]
+name = "JointSeparation"
+
+[[lean_lib]]
+name = "LimitOrder"
+
+[[lean_lib]]
+name = "MixedLeading"
+
+[[lean_lib]]
+name = "MZVProof"
+
+[[lean_lib]]
+name = "OrderCancel"
+
+[[lean_lib]]
+name = "OrderProduct"
+
+[[lean_lib]]
+name = "OrdinaryGauge"
+
+[[lean_lib]]
+name = "OrdinarySummation"
+
+[[lean_lib]]
+name = "PacketCoefficientData"
+
+[[lean_lib]]
+name = "PacketCoefficientSeries"
+
+[[lean_lib]]
+name = "PacketCoins"
+
+[[lean_lib]]
+name = "PacketHigher"
+
+[[lean_lib]]
+name = "PacketLucas"
+
+[[lean_lib]]
+name = "PacketSeparation"
+
+[[lean_lib]]
+name = "PacketTaylor"
+
+[[lean_lib]]
+name = "PeriodComparison"
+
+[[lean_lib]]
+name = "PowerSumProgress"
+
+[[lean_lib]]
+name = "Prefix"
+
+[[lean_lib]]
+name = "PrefixCoinvariance"
+
+[[lean_lib]]
+name = "PrefixPropagation"
+
+[[lean_lib]]
+name = "PrimeGrowth"
+
+[[lean_lib]]
+name = "PrimeSuffix"
+
+[[lean_lib]]
+name = "PublishedCoaction"
+
+[[lean_lib]]
+name = "PublishedGeneratorSpan"
+
+[[lean_lib]]
+name = "PublishedSeparation"
+
+[[lean_lib]]
+name = "PublishedSmallSpan"
+
+[[lean_lib]]
+name = "PublishedWeight"
+
+[[lean_lib]]
+name = "PublishedWordProducts"
+
+[[lean_lib]]
+name = "RationalPolynomialLifting"
+
+[[lean_lib]]
+name = "ReducedCuts"
+
+[[lean_lib]]
+name = "ResidualConcrete"
+
+[[lean_lib]]
+name = "Reversal"
+
+[[lean_lib]]
+name = "SameIndex"
+
+[[lean_lib]]
+name = "SeriesRing"
+
+[[lean_lib]]
+name = "SheatsCapacity"
+
+[[lean_lib]]
+name = "SheatsComparison"
+
+[[lean_lib]]
+name = "SheatsConcentration"
+
+[[lean_lib]]
+name = "SheatsCost"
+
+[[lean_lib]]
+name = "SheatsCyclic"
+
+[[lean_lib]]
+name = "SheatsFreeExchange"
+
+[[lean_lib]]
+name = "SheatsFunding"
+
+[[lean_lib]]
+name = "SheatsGrowth"
+
+[[lean_lib]]
+name = "SheatsHeight"
+
+[[lean_lib]]
+name = "SheatsHeightsMatrix"
+
+[[lean_lib]]
+name = "SheatsInterval"
+
+[[lean_lib]]
+name = "SheatsLayout"
+
+[[lean_lib]]
+name = "SheatsMatrixData"
+
+[[lean_lib]]
+name = "SheatsOptimality"
+
+[[lean_lib]]
+name = "SheatsPerturbation"
+
+[[lean_lib]]
+name = "SheatsRange"
+
+[[lean_lib]]
+name = "SheatsTheorem"
+
+[[lean_lib]]
+name = "Stabilization"
+
+[[lean_lib]]
+name = "StuffleCoproduct"
+
+[[lean_lib]]
+name = "SubspacePolynomial"
+
+[[lean_lib]]
+name = "TensorAdditive"
+
+[[lean_lib]]
+name = "TensorDetection"
+
+[[lean_lib]]
+name = "TensorFlat"
+
+[[lean_lib]]
+name = "TerminalLacunary"
+
+[[lean_lib]]
+name = "TerminalLucas"
+
+[[lean_lib]]
+name = "TerminalReciprocal"
+
+[[lean_lib]]
+name = "TerminalSpecialization"
+
+[[lean_lib]]
+name = "ThakurActualSymbol"
+
+[[lean_lib]]
+name = "ThakurBinaryAdjacentCost"
+
+[[lean_lib]]
+name = "ThakurBinaryAdjacentOrdinary"
+
+[[lean_lib]]
+name = "ThakurBinaryAffinePlace"
+
+[[lean_lib]]
+name = "ThakurBinaryAffineTransfer"
+
+[[lean_lib]]
+name = "ThakurBinaryAffineWeak"
+
+[[lean_lib]]
+name = "ThakurBinaryAllPairs"
+
+[[lean_lib]]
+name = "ThakurBinaryBaseChange"
+
+[[lean_lib]]
+name = "ThakurBinaryBudgetProfiles"
+
+[[lean_lib]]
+name = "ThakurBinaryCanonicalNode"
+
+[[lean_lib]]
+name = "ThakurBinaryCanonicalTrace"
+
+[[lean_lib]]
+name = "ThakurBinaryChartFactors"
+
+[[lean_lib]]
+name = "ThakurBinaryChartGreedy"
+
+[[lean_lib]]
+name = "ThakurBinaryChartMinimum"
+
+[[lean_lib]]
+name = "ThakurBinaryChartProduct"
+
+[[lean_lib]]
+name = "ThakurBinaryChartResidue"
+
+[[lean_lib]]
+name = "ThakurBinaryChartSupport"
+
+[[lean_lib]]
+name = "ThakurBinaryClassification"
+
+[[lean_lib]]
+name = "ThakurBinaryCritical"
+
+[[lean_lib]]
+name = "ThakurBinaryCriticalJetComparison"
+
+[[lean_lib]]
+name = "ThakurBinaryDeepComparison"
+
+[[lean_lib]]
+name = "ThakurBinaryDeficitTwo"
+
+[[lean_lib]]
+name = "ThakurBinaryDescent"
+
+[[lean_lib]]
+name = "ThakurBinaryDiagonalDescent"
+
+[[lean_lib]]
+name = "ThakurBinaryDiagonalEuler"
+
+[[lean_lib]]
+name = "ThakurBinaryDigitGaps"
+
+[[lean_lib]]
+name = "ThakurBinaryDoubleClassification"
+
+[[lean_lib]]
+name = "ThakurBinaryDoubledInterpolants"
+
+[[lean_lib]]
+name = "ThakurBinaryDoubleErrors"
+
+[[lean_lib]]
+name = "ThakurBinaryDoublePrefixObstruction"
+
+[[lean_lib]]
+name = "ThakurBinaryDoubleShapes"
+
+[[lean_lib]]
+name = "ThakurBinaryDyadicDeficit"
+
+[[lean_lib]]
+name = "ThakurBinaryEndpoints"
+
+[[lean_lib]]
+name = "ThakurBinaryEvenExcluded"
+
+[[lean_lib]]
+name = "ThakurBinaryEvenHead"
+
+[[lean_lib]]
+name = "ThakurBinaryEvenPrefix"
+
+[[lean_lib]]
+name = "ThakurBinaryEvenStrict"
+
+[[lean_lib]]
+name = "ThakurBinaryExceptionalPeriod"
+
+[[lean_lib]]
+name = "ThakurBinaryExtension"
+
+[[lean_lib]]
+name = "ThakurBinaryFamilies"
+
+[[lean_lib]]
+name = "ThakurBinaryFamilyAssembly"
+
+[[lean_lib]]
+name = "ThakurBinaryFilledCoefficients"
+
+[[lean_lib]]
+name = "ThakurBinaryFilledPairs"
+
+[[lean_lib]]
+name = "ThakurBinaryFilledTaylor"
+
+[[lean_lib]]
+name = "ThakurBinaryFiniteBalance"
+
+[[lean_lib]]
+name = "ThakurBinaryFiniteDecay"
+
+[[lean_lib]]
+name = "ThakurBinaryFiniteErrors"
+
+[[lean_lib]]
+name = "ThakurBinaryFinitePart"
+
+[[lean_lib]]
+name = "ThakurBinaryFinitePlace"
+
+[[lean_lib]]
+name = "ThakurBinaryFirstDifference"
+
+[[lean_lib]]
+name = "ThakurBinaryFiveCoefficient"
+
+[[lean_lib]]
+name = "ThakurBinaryFiveDiscrepancy"
+
+[[lean_lib]]
+name = "ThakurBinaryFiveForcing"
+
+[[lean_lib]]
+name = "ThakurBinaryFiveGauge"
+
+[[lean_lib]]
+name = "ThakurBinaryFiveJet"
+
+[[lean_lib]]
+name = "ThakurBinaryFivePairs"
+
+[[lean_lib]]
+name = "ThakurBinaryForcingRoots"
+
+[[lean_lib]]
+name = "ThakurBinaryForcingValues"
+
+[[lean_lib]]
+name = "ThakurBinaryGaugeTransfer"
+
+[[lean_lib]]
+name = "ThakurBinaryGeneralPole"
+
+[[lean_lib]]
+name = "ThakurBinaryInduction"
+
+[[lean_lib]]
+name = "ThakurBinaryIsolation"
+
+[[lean_lib]]
+name = "ThakurBinaryJetComparison"
+
+[[lean_lib]]
+name = "ThakurBinaryJetStability"
+
+[[lean_lib]]
+name = "ThakurBinaryLongFull"
+
+[[lean_lib]]
+name = "ThakurBinaryMinimality"
+
+[[lean_lib]]
+name = "ThakurBinaryMinimalRange"
+
+[[lean_lib]]
+name = "ThakurBinaryMirrorIdentity"
+
+[[lean_lib]]
+name = "ThakurBinaryMissingDigits"
+
+[[lean_lib]]
+name = "ThakurBinaryMixedFinite"
+
+[[lean_lib]]
+name = "ThakurBinaryMixedPackets"
+
+[[lean_lib]]
+name = "ThakurBinaryMixedPrefix"
+
+[[lean_lib]]
+name = "ThakurBinaryMixedSingleton"
+
+[[lean_lib]]
+name = "ThakurBinaryMixedWeakPlace"
+
+[[lean_lib]]
+name = "ThakurBinaryMixedWeakReduced"
+
+[[lean_lib]]
+name = "ThakurBinaryMixedWeakSource"
+
+[[lean_lib]]
+name = "ThakurBinaryNonpositiveDepth"
+
+[[lean_lib]]
+name = "ThakurBinaryNonresonant"
+
+[[lean_lib]]
+name = "ThakurBinaryNonsaturatedSingleton"
+
+[[lean_lib]]
+name = "ThakurBinaryOddJet"
+
+[[lean_lib]]
+name = "ThakurBinaryOddReduction"
+
+[[lean_lib]]
+name = "ThakurBinaryOddTransfer"
+
+[[lean_lib]]
+name = "ThakurBinaryOrbitDescent"
+
+[[lean_lib]]
+name = "ThakurBinaryOrbitEvaluation"
+
+[[lean_lib]]
+name = "ThakurBinaryOrbitIteration"
+
+[[lean_lib]]
+name = "ThakurBinaryOrbitMatrix"
+
+[[lean_lib]]
+name = "ThakurBinaryOrbitOffset"
+
+[[lean_lib]]
+name = "ThakurBinaryOrdinaryCap"
+
+[[lean_lib]]
+name = "ThakurBinaryOrdinaryLevels"
+
+[[lean_lib]]
+name = "ThakurBinaryOrigin"
+
+[[lean_lib]]
+name = "ThakurBinaryOriginWord"
+
+[[lean_lib]]
+name = "ThakurBinaryParityProjection"
+
+[[lean_lib]]
+name = "ThakurBinaryPermutationBoundary"
+
+[[lean_lib]]
+name = "ThakurBinaryPlaceGauge"
+
+[[lean_lib]]
+name = "ThakurBinaryPlaceGauges"
+
+[[lean_lib]]
+name = "ThakurBinaryPlaceLinear"
+
+[[lean_lib]]
+name = "ThakurBinaryPlaceRelation"
+
+[[lean_lib]]
+name = "ThakurBinaryPlaces"
+
+[[lean_lib]]
+name = "ThakurBinaryPoleCoefficient"
+
+[[lean_lib]]
+name = "ThakurBinaryPoleGauge"
+
+[[lean_lib]]
+name = "ThakurBinaryPoleProduct"
+
+[[lean_lib]]
+name = "ThakurBinaryPoleSpecialization"
+
+[[lean_lib]]
+name = "ThakurBinaryPolynomialCertificates"
+
+[[lean_lib]]
+name = "ThakurBinaryPositivePairs"
+
+[[lean_lib]]
+name = "ThakurBinaryPositiveTailJets"
+
+[[lean_lib]]
+name = "ThakurBinaryPrefixDifferences"
+
+[[lean_lib]]
+name = "ThakurBinaryPrimitivePrefixes"
+
+[[lean_lib]]
+name = "ThakurBinaryQuarticDegree"
+
+[[lean_lib]]
+name = "ThakurBinaryQuarticEuler"
+
+[[lean_lib]]
+name = "ThakurBinaryQuarticFinal"
+
+[[lean_lib]]
+name = "ThakurBinaryQuarticMirror"
+
+[[lean_lib]]
+name = "ThakurBinaryQuarticQuotient"
+
+[[lean_lib]]
+name = "ThakurBinaryQuarticQuotientReversal"
+
+[[lean_lib]]
+name = "ThakurBinaryQuarticReduction"
+
+[[lean_lib]]
+name = "ThakurBinaryQuarticReversal"
+
+[[lean_lib]]
+name = "ThakurBinaryQuarticValues"
+
+[[lean_lib]]
+name = "ThakurBinaryRankOneJet"
+
+[[lean_lib]]
+name = "ThakurBinaryRankOneProfile"
+
+[[lean_lib]]
+name = "ThakurBinaryRankOneRetention"
+
+[[lean_lib]]
+name = "ThakurBinaryReciprocity"
+
+[[lean_lib]]
+name = "ThakurBinaryReducedBand"
+
+[[lean_lib]]
+name = "ThakurBinaryReducedReversal"
+
+[[lean_lib]]
+name = "ThakurBinaryResidue"
+
+[[lean_lib]]
+name = "ThakurBinaryResidueField"
+
+[[lean_lib]]
+name = "ThakurBinaryResidueParity"
+
+[[lean_lib]]
+name = "ThakurBinaryReversalWitness"
+
+[[lean_lib]]
+name = "ThakurBinarySaturatedPlace"
+
+[[lean_lib]]
+name = "ThakurBinarySaturatedQuartic"
+
+[[lean_lib]]
+name = "ThakurBinarySaturatedReduced"
+
+[[lean_lib]]
+name = "ThakurBinarySaturatedSource"
+
+[[lean_lib]]
+name = "ThakurBinarySaturatedWeakTest"
+
+[[lean_lib]]
+name = "ThakurBinarySaturation"
+
+[[lean_lib]]
+name = "ThakurBinarySecondParity"
+
+[[lean_lib]]
+name = "ThakurBinarySelectedDifference"
+
+[[lean_lib]]
+name = "ThakurBinarySelectedJet"
+
+[[lean_lib]]
+name = "ThakurBinaryShape"
+
+[[lean_lib]]
+name = "ThakurBinarySingletonDoubleComparison"
+
+[[lean_lib]]
+name = "ThakurBinarySingletonMinima"
+
+[[lean_lib]]
+name = "ThakurBinarySingletonObstruction"
+
+[[lean_lib]]
+name = "ThakurBinarySingletonPacket"
+
+[[lean_lib]]
+name = "ThakurBinarySixthCoefficient"
+
+[[lean_lib]]
+name = "ThakurBinarySmallQuartic"
+
+[[lean_lib]]
+name = "ThakurBinarySpecialization"
+
+[[lean_lib]]
+name = "ThakurBinaryStairTable"
+
+[[lean_lib]]
+name = "ThakurBinaryStrictExcluded"
+
+[[lean_lib]]
+name = "ThakurBinaryTailJetAgreement"
+
+[[lean_lib]]
+name = "ThakurBinaryTerminalJet"
+
+[[lean_lib]]
+name = "ThakurBinaryThreeFiveAlgebra"
+
+[[lean_lib]]
+name = "ThakurBinaryThreeFiveAssembly"
+
+[[lean_lib]]
+name = "ThakurBinaryThreeFiveClearing"
+
+[[lean_lib]]
+name = "ThakurBinaryThreeFiveIncrements"
+
+[[lean_lib]]
+name = "ThakurBinaryThreeFiveReduction"
+
+[[lean_lib]]
+name = "ThakurBinaryTripleJet"
+
+[[lean_lib]]
+name = "ThakurBinaryUnequalStairs"
+
+[[lean_lib]]
+name = "ThakurBinaryVisibilityTheorem"
+
+[[lean_lib]]
+name = "ThakurBinaryWeakCollapse"
+
+[[lean_lib]]
+name = "ThakurBinaryWeakOddFactor"
+
+[[lean_lib]]
+name = "ThakurBinaryWeakPrimeFactor"
+
+[[lean_lib]]
+name = "ThakurBinaryWeakRegular"
+
+[[lean_lib]]
+name = "ThakurBinaryWeakReplacements"
+
+[[lean_lib]]
+name = "ThakurBinaryWeightedCutoff"
+
+[[lean_lib]]
+name = "ThakurBinaryWeightedSeries"
+
+[[lean_lib]]
+name = "ThakurBinaryWitnessPlace"
+
+[[lean_lib]]
+name = "ThakurBinaryZeroDeficit"
+
+[[lean_lib]]
+name = "ThakurCanonicalAdjacentFull"
+
+[[lean_lib]]
+name = "ThakurCanonicalDepths"
+
+[[lean_lib]]
+name = "ThakurCanonicalOrigin"
+
+[[lean_lib]]
+name = "ThakurCanonicalPair"
+
+[[lean_lib]]
+name = "ThakurChartLayerOne"
+
+[[lean_lib]]
+name = "ThakurChartLayerPoly"
+
+[[lean_lib]]
+name = "ThakurCriticalCutoffStep"
+
+[[lean_lib]]
+name = "ThakurCriticalEndpoint"
+
+[[lean_lib]]
+name = "ThakurCriticalGauge"
+
+[[lean_lib]]
+name = "ThakurCriticalHead"
+
+[[lean_lib]]
+name = "ThakurCriticalMonomial"
+
+[[lean_lib]]
+name = "ThakurCriticalPeriods"
+
+[[lean_lib]]
+name = "ThakurCriticalProducts"
+
+[[lean_lib]]
+name = "ThakurCriticalProfiles"
+
+[[lean_lib]]
+name = "ThakurCriticalRoot"
+
+[[lean_lib]]
+name = "ThakurCriticalRootProfiles"
+
+[[lean_lib]]
+name = "ThakurCriticalShift"
+
+[[lean_lib]]
+name = "ThakurCriticalTransport"
+
+[[lean_lib]]
+name = "ThakurCriticalUnique"
+
+[[lean_lib]]
+name = "ThakurCriticalWidth"
+
+[[lean_lib]]
+name = "ThakurCriticalWindow"
+
+[[lean_lib]]
+name = "ThakurDeepPerturbation"
+
+[[lean_lib]]
+name = "ThakurDoubleDescent"
+
+[[lean_lib]]
+name = "ThakurDoubleJets"
+
+[[lean_lib]]
+name = "ThakurDoubleJetSeparation"
+
+[[lean_lib]]
+name = "ThakurDoubleStairs"
+
+[[lean_lib]]
+name = "ThakurEvenCollision"
+
+[[lean_lib]]
+name = "ThakurEvenEndpoint"
+
+[[lean_lib]]
+name = "ThakurEvenHeadCriterion"
+
+[[lean_lib]]
+name = "ThakurEvenRankSymbol"
+
+[[lean_lib]]
+name = "ThakurEvenSecondHead"
+
+[[lean_lib]]
+name = "ThakurEvenTwoPackets"
+
+[[lean_lib]]
+name = "ThakurExceptionalCharts"
+
+[[lean_lib]]
+name = "ThakurExceptionalCoefficients"
+
+[[lean_lib]]
+name = "ThakurExceptionalComparison"
+
+[[lean_lib]]
+name = "ThakurExceptionalFactors"
+
+[[lean_lib]]
+name = "ThakurExceptionalForcing"
+
+[[lean_lib]]
+name = "ThakurExceptionalModels"
+
+[[lean_lib]]
+name = "ThakurExceptionalNumerators"
+
+[[lean_lib]]
+name = "ThakurExceptionalScaling"
+
+[[lean_lib]]
+name = "ThakurExceptionalTaylor"
+
+[[lean_lib]]
+name = "ThakurExceptionalValues"
+
+[[lean_lib]]
+name = "ThakurFamilyTerminals"
+
+[[lean_lib]]
+name = "ThakurFrobeniusNormalization"
+
+[[lean_lib]]
+name = "ThakurFrobeniusPeriods"
+
+[[lean_lib]]
+name = "ThakurFrobeniusRational"
+
+[[lean_lib]]
+name = "ThakurGauss"
+
+[[lean_lib]]
+name = "ThakurGaussAttainment"
+
+[[lean_lib]]
+name = "ThakurGaussBaseline"
+
+[[lean_lib]]
+name = "ThakurGaussBound"
+
+[[lean_lib]]
+name = "ThakurGaussCharts"
+
+[[lean_lib]]
+name = "ThakurGaussCollection"
+
+[[lean_lib]]
+name = "ThakurGaussEvaluation"
+
+[[lean_lib]]
+name = "ThakurGaussKernel"
+
+[[lean_lib]]
+name = "ThakurGaussModel"
+
+[[lean_lib]]
+name = "ThakurGaussModelLeading"
+
+[[lean_lib]]
+name = "ThakurGaussMonomials"
+
+[[lean_lib]]
+name = "ThakurGaussNormalizer"
+
+[[lean_lib]]
+name = "ThakurGaussPolynomials"
+
+[[lean_lib]]
+name = "ThakurGaussRank"
+
+[[lean_lib]]
+name = "ThakurGaussSlopes"
+
+[[lean_lib]]
+name = "ThakurGaussSynthetic"
+
+[[lean_lib]]
+name = "ThakurGaussTags"
+
+[[lean_lib]]
+name = "ThakurGaussTheorem"
+
+[[lean_lib]]
+name = "ThakurGaussTrace"
+
+[[lean_lib]]
+name = "ThakurGaussValuation"
+
+[[lean_lib]]
+name = "ThakurGaussWords"
+
+[[lean_lib]]
+name = "ThakurHeadCongruence"
+
+[[lean_lib]]
+name = "ThakurHiddenDouble"
+
+[[lean_lib]]
+name = "ThakurJointBinaryComparison"
+
+[[lean_lib]]
+name = "ThakurJointLarger"
+
+[[lean_lib]]
+name = "ThakurLargerClassification"
+
+[[lean_lib]]
+name = "ThakurLargerEndpoints"
+
+[[lean_lib]]
+name = "ThakurLargerEvenReduction"
+
+[[lean_lib]]
+name = "ThakurLargerFamilies"
+
+[[lean_lib]]
+name = "ThakurLargerReduction"
+
+[[lean_lib]]
+name = "ThakurLargerResidualPairs"
+
+[[lean_lib]]
+name = "ThakurLargerSecondHead"
+
+[[lean_lib]]
+name = "ThakurLargerTheorem"
+
+[[lean_lib]]
+name = "ThakurLargerVisibility"
+
+[[lean_lib]]
+name = "ThakurLatticeSymbol"
+
+[[lean_lib]]
+name = "ThakurLocalSpecialization"
+
+[[lean_lib]]
+name = "ThakurModelSymbol"
+
+[[lean_lib]]
+name = "ThakurNestedJets"
+
+[[lean_lib]]
+name = "ThakurOrdinaryNumerators"
+
+[[lean_lib]]
+name = "ThakurOriginCoordinates"
+
+[[lean_lib]]
+name = "ThakurOriginEndpoint"
+
+[[lean_lib]]
+name = "ThakurOriginExtension"
+
+[[lean_lib]]
+name = "ThakurOriginForcing"
+
+[[lean_lib]]
+name = "ThakurOriginGauge"
+
+[[lean_lib]]
+name = "ThakurOriginHead"
+
+[[lean_lib]]
+name = "ThakurOriginOrder"
+
+[[lean_lib]]
+name = "ThakurOriginProfiles"
+
+[[lean_lib]]
+name = "ThakurOriginSingleton"
+
+[[lean_lib]]
+name = "ThakurOuterCalibration"
+
+[[lean_lib]]
+name = "ThakurOuterSymbol"
+
+[[lean_lib]]
+name = "ThakurPeriodNumerators"
+
+[[lean_lib]]
+name = "ThakurPerturbedDepth"
+
+[[lean_lib]]
+name = "ThakurProjectiveQuadrature"
+
+[[lean_lib]]
+name = "ThakurProjectiveRatios"
+
+[[lean_lib]]
+name = "ThakurRankHeadLaw"
+
+[[lean_lib]]
+name = "ThakurRankLeading"
+
+[[lean_lib]]
+name = "ThakurRankOriginBridge"
+
+[[lean_lib]]
+name = "ThakurRankSampleIndex"
+
+[[lean_lib]]
+name = "ThakurRegularDoublePairs"
+
+[[lean_lib]]
+name = "ThakurRegularTails"
+
+[[lean_lib]]
+name = "ThakurResidualTerminal"
+
+[[lean_lib]]
+name = "ThakurRetainedFamilies"
+
+[[lean_lib]]
+name = "ThakurRetainedGauges"
+
+[[lean_lib]]
+name = "ThakurRetainedHead"
+
+[[lean_lib]]
+name = "ThakurRetainedJets"
+
+[[lean_lib]]
+name = "ThakurRetainedPeriods"
+
+[[lean_lib]]
+name = "ThakurSeries"
+
+[[lean_lib]]
+name = "ThakurSingletonCanonical"
+
+[[lean_lib]]
+name = "ThakurSingletonDiagonal"
+
+[[lean_lib]]
+name = "ThakurSingletonMatched"
+
+[[lean_lib]]
+name = "ThakurSingletonMultiplication"
+
+[[lean_lib]]
+name = "ThakurTerminal"
+
+[[lean_lib]]
+name = "ThakurTerminalScale"
+
+[[lean_lib]]
+name = "ThakurTwoNodeCandidate"
+
+[[lean_lib]]
+name = "ThakurTwoNodeCollection"
+
+[[lean_lib]]
+name = "ThakurTwoNodeEvaluation"
+
+[[lean_lib]]
+name = "ThakurTwoNodeFactors"
+
+[[lean_lib]]
+name = "ThakurTwoNodeObstruction"
+
+[[lean_lib]]
+name = "ThakurTwoNodePeriods"
+
+[[lean_lib]]
+name = "ThakurTwoNodeReversal"
+
+[[lean_lib]]
+name = "ThakurTwoNodeSingleton"
+
+[[lean_lib]]
+name = "ThakurTwoNodeUnits"
+
+[[lean_lib]]
+name = "ThakurUnequalCap"
+
+[[lean_lib]]
+name = "ThakurUnequalDepth"
+
+[[lean_lib]]
+name = "ThakurUnitLead"
+
+[[lean_lib]]
+name = "ThakurUnitSymbol"
+
+[[lean_lib]]
+name = "ThakurVisibilityPackets"
+
+[[lean_lib]]
+name = "ThakurVisibilityRational"
+
+[[lean_lib]]
+name = "ThakurVisibilityReversal"
+
+[[lean_lib]]
+name = "ThakurVisibilityShape"
+
+[[lean_lib]]
+name = "ThakurWeakConverse"
+
+[[lean_lib]]
+name = "ThakurWeakPeriods"
+
+[[lean_lib]]
+name = "ThakurWeightTrace"
+
+[[lean_lib]]
+name = "TwoNode"
+
+[[lean_lib]]
+name = "UnconditionalOrders"
+
+[[lean_lib]]
+name = "ValueAlgebra"
+
+[[lean_lib]]
+name = "ValueArithmetic"
+
+[[lean_lib]]
+name = "ValueGrading"
+
+[[lean_lib]]
+name = "ValueProjection"
+
+[[lean_lib]]
+name = "ValueQuotient"
+
+[[lean_lib]]
+name = "ValueScalars"
+
+[[lean_lib]]
+name = "ValueTensor"
+
+[[lean_lib]]
+name = "WeakCoinvariant"
+
+[[lean_lib]]
+name = "WeakFinite"
+
+[[lean_lib]]
+name = "WeakPeriods"
+
+[[lean_lib]]
+name = "WeakSeries"
+
+[[lean_lib]]
+name = "WordConvolution"
+
+[[lean_lib]]
+name = "WordCuts"
